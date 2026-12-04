@@ -19,5 +19,5 @@ end
 
 starship init fish | source
 
-sleep 0.2
-fastfetch
+# sleep 0.2
+# fastfetch

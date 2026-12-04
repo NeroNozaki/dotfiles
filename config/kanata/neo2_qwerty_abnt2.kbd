@@ -45,48 +45,64 @@
 
   ;; Home row mods (Left hand: Win, Alt, Ctrl, Shift)
   a_met (tap-hold 150 200 a lmet)
-  s_alt (tap-hold 150 200 s lalt)
+  s_alt (tap-hold 150 200 s ralt)
   d_ctl (tap-hold 150 200 d lctl)
   f_sft (tap-hold 150 200 f @l-sft)
 
   ;; Home row mods (Right hand mirrored: Shift, Ctrl, Alt, Win)
-  j_sft (tap-hold 150 200 j @l-sft)
+  j_sft (tap-hold 150 200 j @r-sft)
   k_ctl (tap-hold 150 200 k rctl)
-  l_alt (tap-hold 150 200 l ralt)
+  l_alt (tap-hold 150 200 l lalt)
   sc_met (tap-hold 150 200 ; rmet)
 
   ;; General Compose: its sequences begin with nop0.
   compose (macro (sequence 1200 hidden-delay-type) 10 nop0)
 
+  ;; T1
+  ;; layer 1
+  dead-acute (macro (sequence 1200 hidden-delay-type) 10 nop1 nop1)
+  ;; layer 2
+  dead-grave (macro (sequence 1200 hidden-delay-type) 10 nop1 nop2)
+  ;; layer 3
+  ;; layer 4
+
   ;; T2
   ;; layer 1
-  dead-acute (macro (sequence 1200 hidden-delay-type) 10 nop1 nop2)
-  ;;layer 2
-  dead-grave (macro (sequence 1200 hidden-delay-type) 10 nop2 nop2)
+  dead-tilde (macro (sequence 1200 hidden-delay-type) 10 nop2 nop1)
+  ;; layer 2
+  dead-circumflex (macro (sequence 1200 hidden-delay-type) 10 nop2 nop2)
   ;; layer 3
-  dead-tilde (macro (sequence 1200 hidden-delay-type) 10 nop3 nop2)
   ;; layer 4
-  dead-circumflex (macro (sequence 1200 hidden-delay-type) 10 nop4 nop2)
+
+
+  ;; T3
+  ;; layer 1
+  ;; layer 2
+  dead-cedilla (macro (sequence 1200 hidden-delay-type) 10 nop3 nop2)
+  ;; layer 3
+  ;; layer 4
 )
 
+(defvirtualkeys
+  ;; Grave Lowercase
+  grave-a (unicode à)
+  grave-e (unicode è)
+  grave-i (unicode ì)
+  grave-n (unicode ǹ)
+  grave-o (unicode ò)
+  grave-u (unicode ù)
+  grave-w (unicode ẁ)
+  grave-y (unicode ỳ)
 
-
-(defseq
-  acute-a (nop1 nop2 a)
-  acute-e (nop1 nop2 e)
-  acute-o (nop1 nop2 o)
-  acute-S-a (nop1 nop2 S-a)
-  acute-S-e (nop1 nop2 S-e)
-  acute-S-o (nop1 nop2 S-o)
-)
-
-(defvirtualkeys 
-  acute-a (unicode á)
-  acute-e (unicode é)
-  acute-o (unicode ó)
-  acute-S-a (unicode Á)
-  acute-S-e (unicode É)
-  acute-S-o (unicode Ó)
+  ;; Grave Uppercase
+  grave-S-a (unicode À)
+  grave-S-e (unicode È)
+  grave-S-i (unicode Ì)
+  grave-S-n (unicode Ǹ)
+  grave-S-o (unicode Ò)
+  grave-S-u (unicode Ù)
+  grave-S-w (unicode Ẁ)
+  grave-S-y (unicode Ỳ)
 )
 
 ;;(defvirtualkeys
@@ -104,15 +120,15 @@
 )
 
 (deflayer qwerty
-  (unicode U+005E)  1  2  3  4  5  6  7  8  9  0  -  @dead-acute  bspc  tab  q  w  e  r  t  y  u  i  o  p  [  ]  (layer-while-held neo3)  @m3_l  @a_met  @s_alt  @d_ctl  @f_sft  g  h  @j_sft  @k_ctl  @l_alt  @sc_met  _  ret  (multi lsft (layer-while-held qwerty-shift))  (layer-while-held neo4)  z  x  c  v  b  n  m  ,  .  /  /  (multi rsft (layer-while-held qwerty-shift))  lctl  lmet  lalt  spc  (layer-while-held neo4)  rmet  rctl
+  (unicode U+005E)  1  2  3  4  5  6  7  8  9  0  -  _  bspc  tab  q  w  e  r  t  y  u  i  o  p  @dead-acute  @dead-tilde  (layer-while-held neo3)  @m3_l  @a_met  @s_alt  @d_ctl  @f_sft  g  h  @j_sft  @k_ctl  @l_alt  @sc_met  _  ret  (multi lsft (layer-while-held qwerty-shift))  (layer-while-held neo4)  z  x  c  v  b  n  m  ,  .  /  /  (multi rsft (layer-while-held qwerty-shift))  lctl  lmet  lalt  spc  (layer-while-held neo4)  rmet  rctl
 )
 
 (deflayer qwerty-hold
-  (unicode U+005E)  1  2  3  4  5  6  7  8  9  0  -  @dead-acute  bspc  tab  q  w  e  r  t  y  u  i  o  p  [  ]  (layer-while-held neo3)  @m3_l  @a_met  @s_alt  @d_ctl  @f_sft  g  h  @j_sft  @k_ctl  @l_alt  @sc_met  _  ret  (multi lsft (layer-while-held qwerty-shift))  (layer-switch qwerty)  z  x  c  v  b  n  m  ,  .  /  /  (multi rsft (layer-while-held qwerty-shift))  lctl  lmet  lalt  spc  (layer-switch qwerty)  rmet  rctl
+  (unicode U+005E)  1  2  3  4  5  6  7  8  9  0  -  _  bspc  tab  q  w  e  r  t  y  u  i  o  p  @dead-acute  @dead-tilde  (layer-while-held neo3)  @m3_l  @a_met  @s_alt  @d_ctl  @f_sft  g  h  @j_sft  @k_ctl  @l_alt  @sc_met  _  ret  (multi lsft (layer-while-held qwerty-shift))  (layer-switch qwerty)  z  x  c  v  b  n  m  ,  .  /  /  (multi rsft (layer-while-held qwerty-shift))  lctl  lmet  lalt  spc  (layer-switch qwerty)  rmet  rctl
 )
 
 (deflayer qwerty-shift
-  (unicode U+02C7)  (unicode U+00B0)  (unicode U+00A7)  (unicode U+2113)  (unicode U+00BB)  (unicode U+00AB)  (unicode U+0024)  (unicode U+20AC)  (unicode U+201E)  (unicode U+201C)  (unicode U+201D)  (unicode U+2014)  (unicode U+00B8)  _  _  _  _  _  _  _  _  _  _  _  _  _  _  (layer-while-held neo5)  (layer-while-held neo5)  _  _  _  _  _  _  _  _  _  _  _  _  (multi rsft (layer-while-held qwerty-shift))  (layer-while-held neo7)  _  _  _  _  _  _  _  _  _  _  _  (multi rsft (layer-while-held qwerty-shift))  _  _  _  _  (layer-while-held neo7)  _  _
+  (unicode U+02C7)  (unicode U+00B0)  (unicode U+00A7)  (unicode U+2113)  (unicode U+00BB)  (unicode U+00AB)  (unicode U+0024)  (unicode U+20AC)  (unicode U+201E)  (unicode U+201C)  (unicode U+201D)  (unicode U+2014)  @dead-cedilla  _  _  _  _  _  _  _  _  _  _  _  _  @dead-grave  @dead-circumflex (layer-while-held neo5)  (layer-while-held neo5)  _  _  _  _  _  _  _  _  _  _  _  _  (multi rsft (layer-while-held qwerty-shift))  (layer-while-held neo7)  _  _  _  _  _  _  _  _  _  _  _  (multi rsft (layer-while-held qwerty-shift))  _  _  _  _  (layer-while-held neo7)  _  _
 )
 
 (deflayer neo3
@@ -126,7 +142,7 @@
 (deflayer neo4
   (unicode U+02D9)  (unicode U+00AA)  (unicode U+00BA)  (unicode U+2116)  XX  (unicode U+00B7)  (unicode U+00A3)  (unicode U+00A4)  tab  (unicode U+002F)  S-8  (unicode U+002D)  (unicode U+00A8)  _
   XX  pgup  bspc  up  del  pgdn  (unicode U+00A1)  7  8  9  S-=  (unicode U+2212)  (unicode U+02DD)  (layer-while-held neo6)
-  (layer-while-held neo6)  home  left  down  right  end  (unicode U+00BF)  4  5  6  ,  .  _
+  (layer-while-held neo6)  home  left  down  right  end  (unicode U+00BF)  4  5  6  ,  .  _ 
   (multi lsft (layer-while-held neo7))  (layer-switch neo4-lock)  esc  tab  ins  ret  C-z  S-;  1  2  3  (unicode U+003B)  XX  (multi rsft (layer-while-held neo7))
   _  _  _  0  (layer-switch neo4-lock)  _  _
 )
@@ -171,138 +187,213 @@
   _  _  _  XX  (layer-while-held neo8)  _  _
 )
 
-;; Compose sequences: common and official examples; this is not the complete Neo database.
+;; compose sequences
 (defseq
-  ;;c001-ae (a e)
-  c002-ae (S-a S-e)
-  c003-oe (o e)
-  c004-oe (S-o S-e)
-  c005-ss (s s)
-  c006-ss (S-s S-s)
-  c007-th (t h) 
-  c008-th (S-t S-h)
-  c009-dh (d h)
-  c010-dh (S-d S-h)
-  c011-comma-c (, c)
-  c012-comma-c (, S-c)
-  c013-t1-super7 (grv 7)
-  c014-quote-a (S-' a)
-  c015-quote-a (S-' S-a)
-  c016-quote-e (S-' e)
-  c017-quote-e (S-' S-e)
-  c018-quote-i (S-' i)
-  c019-quote-i (S-' S-i)
-  c020-quote-o (S-' o)
-  c021-quote-o (S-' S-o)
-  c022-quote-u (S-' u)
-  c023-quote-u (S-' S-u)
-  c024-quote-y (S-' y)
-  c025-quote-y (S-' S-y)
-  c026-circ-a (grv a)
-  c027-circ-a (grv S-a)
-  c028-circ-e (grv e)
-  c029-circ-e (grv S-e)
-  c030-circ-i (grv i)
-  c031-circ-i (grv S-i)
-  c032-circ-o (grv o)
-  c033-circ-o (grv S-o)
-  c034-circ-u (grv u)
-  c035-circ-u (grv S-u)
-  c036-tilde-a (S-] a)
-  c037-tilde-a (S-] S-a)
-  c038-tilde-n (S-] n)
-  c039-tilde-n (S-] S-n)
-  c040-tilde-o (S-] o)
-  c041-tilde-o (S-] S-o)
-  c042-grave-a (= a)
-  c043-grave-a (= S-a)
-  c044-grave-e (= e)
-  c045-grave-e (= S-e)
-  c046-grave-i (= i)
-  c047-grave-i (= S-i)
-  c048-grave-o (= o)
-  c049-grave-o (= S-o)
-  c050-grave-u (= u)
-  c051-grave-u (= S-u)
-  c052-heart (S-, 3)
-  c053-right-arrow (- S-.)
-  c054-left-arrow (S-, -)
-  c055-ellipsis (. . .)
-  c056-em-dash (- - -) 
-  c057-half (1 2)
-  c058-quarter (1 4)
-  c059-three-quarters (3 4)
-  c060-copyright (c o)
-  c061-registered (r o)
-  c062-trademark (t m)
-  c063-degree (o o)
-  c064-ohm (o m)
+  ;; Standard Latin Lowercase
+  acute-a (nop1 nop1 a)
+  acute-c (nop1 nop1 c)
+  acute-e (nop1 nop1 e)
+  acute-g (nop1 nop1 g)
+  acute-i (nop1 nop1 i)
+  acute-k (nop1 nop1 k)
+  acute-l (nop1 nop1 l)
+  acute-m (nop1 nop1 m)
+  acute-n (nop1 nop1 n)
+  acute-o (nop1 nop1 o)
+  acute-p (nop1 nop1 p)
+  acute-r (nop1 nop1 r)
+  acute-s (nop1 nop1 s)
+  acute-u (nop1 nop1 u)
+  acute-w (nop1 nop1 w)
+  acute-y (nop1 nop1 y)
+  acute-z (nop1 nop1 z)
+
+  ;; Standard Latin Uppercase
+  acute-S-a (nop1 nop1 S-a)
+  acute-S-c (nop1 nop1 S-c)
+  acute-S-e (nop1 nop1 S-e)
+  acute-S-g (nop1 nop1 S-g)
+  acute-S-i (nop1 nop1 S-i)
+  acute-S-k (nop1 nop1 S-k)
+  acute-S-l (nop1 nop1 S-l)
+  acute-S-m (nop1 nop1 S-m)
+  acute-S-n (nop1 nop1 S-n)
+  acute-S-o (nop1 nop1 S-o)
+  acute-S-p (nop1 nop1 S-p)
+  acute-S-r (nop1 nop1 S-r)
+  acute-S-s (nop1 nop1 S-s)
+  acute-S-u (nop1 nop1 S-u)
+  acute-S-w (nop1 nop1 S-w)
+  acute-S-y (nop1 nop1 S-y)
+  acute-S-z (nop1 nop1 S-z)
 )
 
 (defvirtualkeys
-  c001-ae (unicode U+00E6)
-  c002-ae (unicode U+00C6)
-  c003-oe (unicode U+0153)
-  c004-oe (unicode U+0152)
-  c005-ss (unicode U+00DF)
-  c006-ss (unicode U+1E9E)
-  c007-th (unicode U+00FE)
-  c008-th (unicode U+00DE)
-  c009-dh (unicode U+00F0)
-  c010-dh (unicode U+00D0)
-  c011-comma-c (unicode U+00E7)
-  c012-comma-c (unicode U+00C7)
-  c013-t1-super7 (unicode U+2077)
-  c014-quote-a (unicode U+00E4)
-  c015-quote-a (unicode U+00C4)
-  c016-quote-e (unicode U+00EB)
-  c017-quote-e (unicode U+00CB)
-  c018-quote-i (unicode U+00EF)
-  c019-quote-i (unicode U+00CF)
-  c020-quote-o (unicode U+00F6)
-  c021-quote-o (unicode U+00D6)
-  c022-quote-u (unicode U+00FC)
-  c023-quote-u (unicode U+00DC)
-  c024-quote-y (unicode U+00FF)
-  c025-quote-y (unicode U+0178)
-  c026-circ-a (unicode U+00E2)
-  c027-circ-a (unicode U+00C2)
-  c028-circ-e (unicode U+00EA)
-  c029-circ-e (unicode U+00CA)
-  c030-circ-i (unicode U+00EE)
-  c031-circ-i (unicode U+00CE)
-  c032-circ-o (unicode U+00F4)
-  c033-circ-o (unicode U+00D4)
-  c034-circ-u (unicode U+00FB)
-  c035-circ-u (unicode U+00DB)
-  c036-tilde-a (unicode U+00E3)
-  c037-tilde-a (unicode U+00C3)
-  c038-tilde-n (unicode U+00F1)
-  c039-tilde-n (unicode U+00D1)
-  c040-tilde-o (unicode U+00F5)
-  c041-tilde-o (unicode U+00D5)
-  c042-grave-a (unicode U+00E0)
-  c043-grave-a (unicode U+00C0)
-  c044-grave-e (unicode U+00E8)
-  c045-grave-e (unicode U+00C8)
-  c046-grave-i (unicode U+00EC)
-  c047-grave-i (unicode U+00CC)
-  c048-grave-o (unicode U+00F2)
-  c049-grave-o (unicode U+00D2)
-  c050-grave-u (unicode U+00F9)
-  c051-grave-u (unicode U+00D9)
-  c052-heart (unicode U+2665)
-  c053-right-arrow (unicode U+2192)
-  c054-left-arrow (unicode U+2190)
-  c055-ellipsis (unicode U+2026)
-  c056-em-dash (unicode U+2014)
-  c057-half (unicode U+00BD)
-  c058-quarter (unicode U+00BC)
-  c059-three-quarters (unicode U+00BE)
-  c060-copyright (unicode U+00A9)
-  c061-registered (unicode U+00AE)
-  c062-trademark (unicode U+2122)
-  c063-degree (unicode U+00B0)
-  c064-ohm (unicode U+03A9)
+  ;; Standard Latin Lowercase
+  acute-a (unicode á)
+  acute-c (unicode ć)
+  acute-e (unicode é)
+  acute-g (unicode ǵ)
+  acute-i (unicode í)
+  acute-k (unicode ḱ)
+  acute-l (unicode ĺ)
+  acute-m (unicode ḿ)
+  acute-n (unicode ń)
+  acute-o (unicode ó)
+  acute-p (unicode ṕ)
+  acute-r (unicode ŕ)
+  acute-s (unicode ś)
+  acute-u (unicode ú)
+  acute-w (unicode ẃ)
+  acute-y (unicode ý)
+  acute-z (unicode ź)
+
+  ;; Standard Latin Uppercase
+  acute-S-a (unicode Á)
+  acute-S-c (unicode Ć)
+  acute-S-e (unicode É)
+  acute-S-g (unicode Ǵ)
+  acute-S-i (unicode Í)
+  acute-S-k (unicode Ḱ)
+  acute-S-l (unicode Ĺ)
+  acute-S-m (unicode Ḿ)
+  acute-S-n (unicode Ń)
+  acute-S-o (unicode Ó)
+  acute-S-p (unicode Ṕ)
+  acute-S-r (unicode Ŕ)
+  acute-S-s (unicode Ś)
+  acute-S-u (unicode Ú)
+  acute-S-w (unicode Ẃ)
+  acute-S-y (unicode Ý)
+  acute-S-z (unicode Ź)
 )
 
+(defseq
+  ;; Grave Lowercase
+  grave-a (nop1 nop2 a)
+  grave-e (nop1 nop2 e)
+  grave-i (nop1 nop2 i)
+  grave-n (nop1 nop2 n)
+  grave-o (nop1 nop2 o)
+  grave-u (nop1 nop2 u)
+  grave-w (nop1 nop2 w)
+  grave-y (nop1 nop2 y)
+
+  ;; Grave Uppercase
+  grave-S-a (nop1 nop2 S-a)
+  grave-S-e (nop1 nop2 S-e)
+  grave-S-i (nop1 nop2 S-i)
+  grave-S-n (nop1 nop2 S-n)
+  grave-S-o (nop1 nop2 S-o)
+  grave-S-u (nop1 nop2 S-u)
+  grave-S-w (nop1 nop2 S-w)
+  grave-S-y (nop1 nop2 S-y)
+)
+
+(defseq
+  ;; Tilde Lowercase
+  tilde-a (nop2 nop1 a)
+  tilde-e (nop2 nop1 e)
+  tilde-i (nop2 nop1 i)
+  tilde-n (nop2 nop1 n)
+  tilde-o (nop2 nop1 o)
+  tilde-u (nop2 nop1 u)
+  tilde-v (nop2 nop1 v)
+  tilde-y (nop2 nop1 y)
+
+  ;; Tilde Uppercase
+  tilde-S-a (nop2 nop1 S-a)
+  tilde-S-e (nop2 nop1 S-e)
+  tilde-S-i (nop2 nop1 S-i)
+  tilde-S-n (nop2 nop1 S-n)
+  tilde-S-o (nop2 nop1 S-o)
+  tilde-S-u (nop2 nop1 S-u)
+  tilde-S-v (nop2 nop1 S-v)
+  tilde-S-y (nop2 nop1 S-y)
+)
+
+(defvirtualkeys
+  ;; Tilde Lowercase
+  tilde-a (unicode ã)
+  tilde-e (unicode ẽ)
+  tilde-i (unicode ĩ)
+  tilde-n (unicode ñ)
+  tilde-o (unicode õ)
+  tilde-u (unicode ũ)
+  tilde-v (unicode ṽ)
+  tilde-y (unicode ỹ)
+
+  ;; Tilde Uppercase
+  tilde-S-a (unicode Ã)
+  tilde-S-e (unicode Ẽ)
+  tilde-S-i (unicode Ĩ)
+  tilde-S-n (unicode Ñ)
+  tilde-S-o (unicode Õ)
+  tilde-S-u (unicode Ũ)
+  tilde-S-v (unicode Ṽ)
+  tilde-S-y (unicode Ỹ)
+)
+
+(defseq
+  ;; Circumflex Lowercase
+  circ-a (nop2 nop2 a)
+  circ-c (nop2 nop2 c)
+  circ-e (nop2 nop2 e)
+  circ-g (nop2 nop2 g)
+  circ-h (nop2 nop2 h)
+  circ-i (nop2 nop2 i)
+  circ-j (nop2 nop2 j)
+  circ-o (nop2 nop2 o)
+  circ-s (nop2 nop2 s)
+  circ-u (nop2 nop2 u)
+  circ-w (nop2 nop2 w)
+  circ-y (nop2 nop2 y)
+  circ-z (nop2 nop2 z)
+
+  ;; Circumflex Uppercase
+  circ-S-a (nop2 nop2 S-a)
+  circ-S-c (nop2 nop2 S-c)
+  circ-S-e (nop2 nop2 S-e)
+  circ-S-g (nop2 nop2 S-g)
+  circ-S-h (nop2 nop2 S-h)
+  circ-S-i (nop2 nop2 S-i)
+  circ-S-j (nop2 nop2 S-j)
+  circ-S-o (nop2 nop2 S-o)
+  circ-S-s (nop2 nop2 S-s)
+  circ-S-u (nop2 nop2 S-u)
+  circ-S-w (nop2 nop2 S-w)
+  circ-S-y (nop2 nop2 S-y)
+  circ-S-z (nop2 nop2 S-z)
+)
+
+(defvirtualkeys
+  ;; Circumflex Lowercase
+  circ-a (unicode â)
+  circ-c (unicode ĉ)
+  circ-e (unicode ê)
+  circ-g (unicode ĝ)
+  circ-h (unicode ĥ)
+  circ-i (unicode î)
+  circ-j (unicode ĵ)
+  circ-o (unicode ô)
+  circ-s (unicode ŝ)
+  circ-u (unicode û)
+  circ-w (unicode ŵ)
+  circ-y (unicode ŷ)
+  circ-z (unicode ẑ)
+
+  ;; Circumflex Uppercase
+  circ-S-a (unicode Â)
+  circ-S-c (unicode Ĉ)
+  circ-S-e (unicode Ê)
+  circ-S-g (unicode Ĝ)
+  circ-S-h (unicode Ĥ)
+  circ-S-i (unicode Î)
+  circ-S-j (unicode Ĵ)
+  circ-S-o (unicode Ô)
+  circ-S-s (unicode Ŝ)
+  circ-S-u (unicode Û)
+  circ-S-w (unicode Ŵ)
+  circ-S-y (unicode Ŷ)
+  circ-S-z (unicode Ẑ)
+)
