@@ -1,5 +1,5 @@
 # SHELL
-command = /usr/bin/fish
+command = /run/current-system/sw/bin/fish
 shell-integration = fish
 shell-integration-features = no-cursor
 

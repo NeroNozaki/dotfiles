@@ -1,7 +1,7 @@
 // Local XKB rules
 // Extend the system evdev rules with the custom layout.
 
-! include /usr/share/X11/xkb/rules/evdev
+! include %S/evdev
 
 ! model layout variant = symbols
   *     cu     basic   = pc+cu(basic)

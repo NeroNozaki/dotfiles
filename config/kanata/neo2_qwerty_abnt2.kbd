@@ -83,28 +83,6 @@
   ;; layer 4
 )
 
-(defvirtualkeys
-  ;; Grave Lowercase
-  grave-a (unicode à)
-  grave-e (unicode è)
-  grave-i (unicode ì)
-  grave-n (unicode ǹ)
-  grave-o (unicode ò)
-  grave-u (unicode ù)
-  grave-w (unicode ẁ)
-  grave-y (unicode ỳ)
-
-  ;; Grave Uppercase
-  grave-S-a (unicode À)
-  grave-S-e (unicode È)
-  grave-S-i (unicode Ì)
-  grave-S-n (unicode Ǹ)
-  grave-S-o (unicode Ò)
-  grave-S-u (unicode Ù)
-  grave-S-w (unicode Ẁ)
-  grave-S-y (unicode Ỳ)
-)
-
 ;;(defvirtualkeys
 ;;  neo4-lock-toggle
 ;;    (switch
@@ -288,6 +266,28 @@
   grave-S-u (nop1 nop2 S-u)
   grave-S-w (nop1 nop2 S-w)
   grave-S-y (nop1 nop2 S-y)
+)
+
+(defvirtualkeys
+  ;; Grave Lowercase
+  grave-a (unicode à)
+  grave-e (unicode è)
+  grave-i (unicode ì)
+  grave-n (unicode ǹ)
+  grave-o (unicode ò)
+  grave-u (unicode ù)
+  grave-w (unicode ẁ)
+  grave-y (unicode ỳ)
+
+  ;; Grave Uppercase
+  grave-S-a (unicode À)
+  grave-S-e (unicode È)
+  grave-S-i (unicode Ì)
+  grave-S-n (unicode Ǹ)
+  grave-S-o (unicode Ò)
+  grave-S-u (unicode Ù)
+  grave-S-w (unicode Ẁ)
+  grave-S-y (unicode Ỳ)
 )
 
 (defseq

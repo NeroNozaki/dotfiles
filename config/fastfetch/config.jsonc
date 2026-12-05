@@ -3,9 +3,9 @@
   "logo": {
     "type": "auto",
     "source": "",
-    "color": {
-      "1": "red",
-      // "2": "",
+    // "color": {
+    //   "1": "red",
+    //   "2": "",
     //   "3": "",
     //   "4": "",
     //   "5": "",
@@ -13,7 +13,7 @@
     //   "7": "",
     //   "8": "",
     //   "9": ""
-    },
+    // },
 
     "width": null,
     "height": null,
@@ -146,7 +146,7 @@
 
         {
             "type": "host",
-            "key": "󰌢 PC",
+            "key": "󰌢  PC",
             "keyColor": "green"
         },
 
@@ -187,7 +187,7 @@
 
         {
             "type": "os",
-            "key": " OS",
+            "key": "  OS",
             "keyColor": "yellow"
         },
 
@@ -218,7 +218,7 @@
         "break",
         {
             "type": "de",
-            "key": "󰧨 DE",
+            "key": "󰧨  DE",
             "keyColor": "blue"
         },
 
