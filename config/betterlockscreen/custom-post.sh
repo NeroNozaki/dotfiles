@@ -1,2 +1,1 @@
-#!/usr/bin/env bash
-betterlockscreen -u "$HOME/Pictures/Saved Images/wallpapers/lockscreen/" --fx dimblur &
+/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/betterlockscreen/custom-post.sh

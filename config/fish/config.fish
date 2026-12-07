@@ -1,3 +1,1 @@
-if status is-interactive
-    source ~/.config/shell/fish/init.fish
-end
+/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/fish/config.fish

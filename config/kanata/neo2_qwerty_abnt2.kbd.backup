@@ -1,0 +1,399 @@
+;; Neo2 layers 3-6 + custom US-QWERTY layers 1-2 (ABNT2 hardware, Windows 11).
+;; GENERATED BEST-EFFORT CONFIGURATION — see accompanying README before use.
+;; Reference sources:
+;;   https://www.neo-layout.org/Benutzerhandbuch/Tastaturbelegung/
+;;   https://www.neo-layout.org/Benutzerhandbuch/Tote-Tasten-und-Compose/
+;;   https://cgit.freedesktop.org/xkeyboard-config/tree/symbols/de
+;;   https://jtroo.github.io/config.html
+;;
+;; IMPORTANT:
+;; 1) Set the Windows input language/layout to English (United States). Kanata emits ordinary
+;;    key events for QWERTY and ASCII; the active Windows layout translates those events.
+;; 2) Use a Windows Kanata build supporting deflocalkeys-win and deflocalkeys-winiov2.
+;; 3) This file maps the XKB Neo character levels 3..8. XKB level 4 is Neo layer 5,
+;;    level 5 is Neo layer 4, and level 7 is Neo layer 6 (the official XKB ordering).
+;; 4) Dead-key positions emit their spacing/combining accent directly, not native dead-key state.
+;;    Tab on neo8 switches back to QWERTY to make Shift+Mod3+Tab a Mod4-lock release shortcut.
+;;    The official Compose database is not fully included; common sequences are included.
+;; 5) ABNT2-specific key aliases: nubs=VK_OEM_102 (left of Z); abntc1=VK_ABNT_C1 (extra /?).
+
+(defcfg
+  sequence-timeout 1400
+  sequence-input-mode visible-backspaced
+  concurrent-tap-hold yes
+  process-unmapped-keys yes
+)
+
+(deflocalkeys-linux
+  nubs 86
+  abntc1 89
+)
+
+(defsrc
+  grv  1  2  3  4  5  6  7  8  9  0  -  =  bspc
+  tab  q  w  e  r  t  y  u  i  o  p  [  ]  \
+  caps a  s  d  f  g  h  j  k  l  ;  '  ret
+  lsft nubs z  x  c  v  b  n  m  ,  .  /  abntc1 rsft
+  lctl lmet lalt spc ralt rmet rctl
+)
+
+(defalias
+  m3_l (tap-hold 150 200 esc (layer-while-held neo3))
+
+  r-sft (multi rsft (layer-while-held qwerty-shift))
+  l-sft (multi lsft (layer-while-held qwerty-shift))
+
+  ;; Home row mods (Left hand: Win, Alt, Ctrl, Shift)
+  a_met (tap-hold 150 200 a lmet)
+  s_alt (tap-hold 150 200 s ralt)
+  d_ctl (tap-hold 150 200 d lctl)
+  f_sft (tap-hold 150 200 f @l-sft)
+
+  ;; Home row mods (Right hand mirrored: Shift, Ctrl, Alt, Win)
+  j_sft (tap-hold 150 200 j @r-sft)
+  k_ctl (tap-hold 150 200 k rctl)
+  l_alt (tap-hold 150 200 l lalt)
+  sc_met (tap-hold 150 200 ; rmet)
+
+  ;; General Compose: its sequences begin with nop0.
+  compose (macro (sequence 1200 hidden-delay-type) 10 nop0)
+
+  ;; T1
+  ;; layer 1
+  dead-acute (macro (sequence 1200 hidden-delay-type) 10 nop1 nop1)
+  ;; layer 2
+  dead-grave (macro (sequence 1200 hidden-delay-type) 10 nop1 nop2)
+  ;; layer 3
+  ;; layer 4
+
+  ;; T2
+  ;; layer 1
+  dead-tilde (macro (sequence 1200 hidden-delay-type) 10 nop2 nop1)
+  ;; layer 2
+  dead-circumflex (macro (sequence 1200 hidden-delay-type) 10 nop2 nop2)
+  ;; layer 3
+  ;; layer 4
+
+
+  ;; T3
+  ;; layer 1
+  ;; layer 2
+  dead-cedilla (macro (sequence 1200 hidden-delay-type) 10 nop3 nop2)
+  ;; layer 3
+  ;; layer 4
+)
+
+;;(defvirtualkeys
+;;  neo4-lock-toggle
+;;    (switch
+;;      ((layer neo4-lock)) (layer-switch qwerty) break
+;;      ()                  (layer-switch neo4-lock) break
+;;    )
+;;)
+
+;; Both Shift keys together emit Windows Caps Lock.
+(defchordsv2
+  (lsft rsft) caps 180 all-released ()
+  ;;(nubs ralt) (on-press tap-vkey neo4-lock-toggle) 180 all-released ()
+)
+
+(deflayer qwerty
+  (unicode U+005E)  1  2  3  4  5  6  7  8  9  0  -  _  bspc  tab  q  w  e  r  t  y  u  i  o  p  @dead-acute  @dead-tilde  (layer-while-held neo3)  @m3_l  @a_met  @s_alt  @d_ctl  @f_sft  g  h  @j_sft  @k_ctl  @l_alt  @sc_met  _  ret  (multi lsft (layer-while-held qwerty-shift))  (layer-while-held neo4)  z  x  c  v  b  n  m  ,  .  /  /  (multi rsft (layer-while-held qwerty-shift))  lctl  lmet  lalt  spc  (layer-while-held neo4)  rmet  rctl
+)
+
+(deflayer qwerty-hold
+  (unicode U+005E)  1  2  3  4  5  6  7  8  9  0  -  _  bspc  tab  q  w  e  r  t  y  u  i  o  p  @dead-acute  @dead-tilde  (layer-while-held neo3)  @m3_l  @a_met  @s_alt  @d_ctl  @f_sft  g  h  @j_sft  @k_ctl  @l_alt  @sc_met  _  ret  (multi lsft (layer-while-held qwerty-shift))  (layer-switch qwerty)  z  x  c  v  b  n  m  ,  .  /  /  (multi rsft (layer-while-held qwerty-shift))  lctl  lmet  lalt  spc  (layer-switch qwerty)  rmet  rctl
+)
+
+(deflayer qwerty-shift
+  (unicode U+02C7)  (unicode U+00B0)  (unicode U+00A7)  (unicode U+2113)  (unicode U+00BB)  (unicode U+00AB)  (unicode U+0024)  (unicode U+20AC)  (unicode U+201E)  (unicode U+201C)  (unicode U+201D)  (unicode U+2014)  @dead-cedilla  _  _  _  _  _  _  _  _  _  _  _  _  @dead-grave  @dead-circumflex (layer-while-held neo5)  (layer-while-held neo5)  _  _  _  _  _  _  _  _  _  _  _  _  (multi rsft (layer-while-held qwerty-shift))  (layer-while-held neo7)  _  _  _  _  _  _  _  _  _  _  _  (multi rsft (layer-while-held qwerty-shift))  _  _  _  _  (layer-while-held neo7)  _  _
+)
+
+(deflayer neo3
+  (unicode U+21BB)  (unicode U+00B9)  (unicode U+00B2)  (unicode U+00B3)  (unicode U+203A)  (unicode U+2039)  (unicode U+00A2)  (unicode U+00A5)  (unicode U+201A)  (unicode U+2018)  (unicode U+2019)  XX  (unicode U+02DA)  _
+  @compose  (unicode U+2026)  (unicode U+005F)  (unicode U+005B)  (unicode U+005D)  S-6  S-1  S-,  S-.  (unicode U+003D)  S-7  (unicode U+017F)  (unicode U+002F)  (layer-while-held neo3)
+  (layer-while-held neo3)  (unicode U+005C)  (unicode U+002F)  S-[  S-]  S-8  S-/  S-9  S-0  (unicode U+002D)  S-;  S-2  _
+  (multi lsft (layer-while-held neo5))  (layer-while-held neo6)  S-3  S-4  S-\  S-grv  (unicode U+0060)  S-=  S-5  S-'  (unicode U+0027)  (unicode U+003B)  XX  (multi rsft (layer-while-held neo5))
+  _  _  _  spc  (layer-while-held neo6)  _  _
+)
+
+(deflayer neo4
+  (unicode U+02D9)  (unicode U+00AA)  (unicode U+00BA)  (unicode U+2116)  XX  (unicode U+00B7)  (unicode U+00A3)  (unicode U+00A4)  tab  (unicode U+002F)  S-8  (unicode U+002D)  (unicode U+00A8)  _
+  XX  pgup  bspc  up  del  pgdn  (unicode U+00A1)  7  8  9  S-=  (unicode U+2212)  (unicode U+02DD)  (layer-while-held neo6)
+  (layer-while-held neo6)  home  left  down  right  end  (unicode U+00BF)  4  5  6  ,  .  _ 
+  (multi lsft (layer-while-held neo7))  (layer-switch neo4-lock)  esc  tab  ins  ret  C-z  S-;  1  2  3  (unicode U+003B)  XX  (multi rsft (layer-while-held neo7))
+  _  _  _  0  (layer-switch neo4-lock)  _  _
+)
+
+(deflayer neo4-lock
+  (unicode U+02D9)  (unicode U+00AA)  (unicode U+00BA)  (unicode U+2116)  XX  (unicode U+00B7)  (unicode U+00A3)  (unicode U+00A4)  tab  (unicode U+002F)  S-8  (unicode U+002D)  (unicode U+00A8)  _
+  XX  pgup  bspc  up  del  pgdn  (unicode U+00A1)  7  8  9  S-=  (unicode U+2212)  (unicode U+02DD)  (layer-while-held neo6)
+  (layer-while-held neo6)  home  left  down  right  end  (unicode U+00BF)  4  5  6  ,  .  _
+  (multi lsft (layer-while-held neo7))  (layer-while-held qwerty-hold)  esc  tab  ins  ret  C-z  S-;  1  2  3  (unicode U+003B)  XX  (multi rsft (layer-while-held neo7))
+  _  _  _  0  (layer-while-held qwerty-hold)  _  _
+)
+
+(deflayer neo5
+  (unicode U+02DE)  (unicode U+2081)  (unicode U+2082)  (unicode U+2083)  (unicode U+2640)  (unicode U+2642)  (unicode U+26A5)  (unicode U+03F0)  (unicode U+27E8)  (unicode U+27E9)  (unicode U+2080)  (unicode U+2011)  (unicode U+1FFE)  _
+  (layer-switch neo4-lock)  (unicode U+03BE)  XX  (unicode U+03BB)  (unicode U+03C7)  (unicode U+03C9)  (unicode U+03BA)  (unicode U+03C8)  (unicode U+03B3)  (unicode U+03C6)  (unicode U+03D5)  (unicode U+03C2)  (unicode U+1FBF)  (layer-while-held neo5)
+  (layer-while-held neo5)  XX  (unicode U+03B9)  (unicode U+03B1)  (unicode U+03B5)  (unicode U+03BF)  (unicode U+03C3)  (unicode U+03BD)  (unicode U+03C1)  (unicode U+03C4)  (unicode U+03B4)  (unicode U+03C5)  _
+  (multi lsft (layer-while-held neo5))  (layer-while-held neo8)  XX  (unicode U+03F5)  (unicode U+03B7)  (unicode U+03C0)  (unicode U+03B6)  (unicode U+03B2)  (unicode U+03BC)  (unicode U+03F1)  (unicode U+03D1)  (unicode U+03B8)  XX  (multi rsft (layer-while-held neo5))
+  _  _  _  (unicode U+00A0)  (layer-while-held neo8)  _  _
+)
+
+(deflayer neo6
+  (unicode U+0323)  (unicode U+00AC)  (unicode U+2228)  (unicode U+2227)  (unicode U+22A5)  (unicode U+2221)  (unicode U+2225)  (unicode U+2192)  (unicode U+221E)  (unicode U+FE00)  (unicode U+2205)  (unicode U+2010)  (unicode U+00AF)  _
+  XX  (unicode U+039E)  (unicode U+221A)  (unicode U+039B)  (unicode U+2102)  (unicode U+03A9)  (unicode U+00D7)  (unicode U+03A8)  (unicode U+0393)  (unicode U+03A6)  (unicode U+211A)  (unicode U+2218)  (unicode U+02D8)  (layer-while-held neo6)
+  (layer-while-held neo6)  (unicode U+2208)  (unicode U+222B)  (unicode U+2200)  (unicode U+2203)  (unicode U+2208)  (unicode U+03A3)  (unicode U+2115)  (unicode U+211D)  (unicode U+2202)  (unicode U+0394)  (unicode U+2207)  _
+  (multi lsft (layer-while-held neo8))  (layer-while-held neo6)  (unicode U+222A)  (unicode U+2229)  (unicode U+2135)  (unicode U+03A0)  (unicode U+2124)  (unicode U+21D0)  (unicode U+21D4)  (unicode U+21D2)  (unicode U+21A6)  (unicode U+0398)  XX  (multi lsft (layer-while-held neo8))
+  _  _  _  (unicode U+202F)  (layer-while-held neo6)  _  _
+)
+
+(deflayer neo7
+  (multi lalt lsft nlck)  XX  XX  XX  XX  XX  XX  XX  S-tab  (unicode U+002F)  S-8  (unicode U+002D)  XX  _
+  XX  pgup  bspc  up  del  pgdn  XX  (unicode U+0037)  (unicode U+0038)  (unicode U+0039)  S-=  XX  XX  (layer-while-held neo8)
+  (layer-while-held neo8)  home  left  down  right  end  XX  (unicode U+0034)  (unicode U+0035)  (unicode U+0036)  (unicode U+002C)  (unicode U+002E)  _
+  (multi lsft (layer-while-held neo7))  (layer-while-held neo7)  esc  tab  XX  XX  C-y  XX  (unicode U+0031)  (unicode U+0032)  (unicode U+0033)  XX  XX  (multi rsft (layer-while-held neo7))
+  _  _  _  (unicode U+0030)  (layer-while-held neo7)  _  _
+)
+
+(deflayer neo8
+  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  _
+  (layer-switch qwerty)  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  (layer-while-held neo8)
+  (layer-while-held neo8)  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  _
+  (multi lsft (layer-while-held neo8))  (layer-while-held neo8)  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  XX  (multi lsft (layer-while-held neo8))
+  _  _  _  XX  (layer-while-held neo8)  _  _
+)
+
+;; compose sequences
+(defseq
+  ;; Standard Latin Lowercase
+  acute-a (nop1 nop1 a)
+  acute-c (nop1 nop1 c)
+  acute-e (nop1 nop1 e)
+  acute-g (nop1 nop1 g)
+  acute-i (nop1 nop1 i)
+  acute-k (nop1 nop1 k)
+  acute-l (nop1 nop1 l)
+  acute-m (nop1 nop1 m)
+  acute-n (nop1 nop1 n)
+  acute-o (nop1 nop1 o)
+  acute-p (nop1 nop1 p)
+  acute-r (nop1 nop1 r)
+  acute-s (nop1 nop1 s)
+  acute-u (nop1 nop1 u)
+  acute-w (nop1 nop1 w)
+  acute-y (nop1 nop1 y)
+  acute-z (nop1 nop1 z)
+
+  ;; Standard Latin Uppercase
+  acute-S-a (nop1 nop1 S-a)
+  acute-S-c (nop1 nop1 S-c)
+  acute-S-e (nop1 nop1 S-e)
+  acute-S-g (nop1 nop1 S-g)
+  acute-S-i (nop1 nop1 S-i)
+  acute-S-k (nop1 nop1 S-k)
+  acute-S-l (nop1 nop1 S-l)
+  acute-S-m (nop1 nop1 S-m)
+  acute-S-n (nop1 nop1 S-n)
+  acute-S-o (nop1 nop1 S-o)
+  acute-S-p (nop1 nop1 S-p)
+  acute-S-r (nop1 nop1 S-r)
+  acute-S-s (nop1 nop1 S-s)
+  acute-S-u (nop1 nop1 S-u)
+  acute-S-w (nop1 nop1 S-w)
+  acute-S-y (nop1 nop1 S-y)
+  acute-S-z (nop1 nop1 S-z)
+)
+
+(defvirtualkeys
+  ;; Standard Latin Lowercase
+  acute-a (unicode á)
+  acute-c (unicode ć)
+  acute-e (unicode é)
+  acute-g (unicode ǵ)
+  acute-i (unicode í)
+  acute-k (unicode ḱ)
+  acute-l (unicode ĺ)
+  acute-m (unicode ḿ)
+  acute-n (unicode ń)
+  acute-o (unicode ó)
+  acute-p (unicode ṕ)
+  acute-r (unicode ŕ)
+  acute-s (unicode ś)
+  acute-u (unicode ú)
+  acute-w (unicode ẃ)
+  acute-y (unicode ý)
+  acute-z (unicode ź)
+
+  ;; Standard Latin Uppercase
+  acute-S-a (unicode Á)
+  acute-S-c (unicode Ć)
+  acute-S-e (unicode É)
+  acute-S-g (unicode Ǵ)
+  acute-S-i (unicode Í)
+  acute-S-k (unicode Ḱ)
+  acute-S-l (unicode Ĺ)
+  acute-S-m (unicode Ḿ)
+  acute-S-n (unicode Ń)
+  acute-S-o (unicode Ó)
+  acute-S-p (unicode Ṕ)
+  acute-S-r (unicode Ŕ)
+  acute-S-s (unicode Ś)
+  acute-S-u (unicode Ú)
+  acute-S-w (unicode Ẃ)
+  acute-S-y (unicode Ý)
+  acute-S-z (unicode Ź)
+)
+
+(defseq
+  ;; Grave Lowercase
+  grave-a (nop1 nop2 a)
+  grave-e (nop1 nop2 e)
+  grave-i (nop1 nop2 i)
+  grave-n (nop1 nop2 n)
+  grave-o (nop1 nop2 o)
+  grave-u (nop1 nop2 u)
+  grave-w (nop1 nop2 w)
+  grave-y (nop1 nop2 y)
+
+  ;; Grave Uppercase
+  grave-S-a (nop1 nop2 S-a)
+  grave-S-e (nop1 nop2 S-e)
+  grave-S-i (nop1 nop2 S-i)
+  grave-S-n (nop1 nop2 S-n)
+  grave-S-o (nop1 nop2 S-o)
+  grave-S-u (nop1 nop2 S-u)
+  grave-S-w (nop1 nop2 S-w)
+  grave-S-y (nop1 nop2 S-y)
+)
+
+(defvirtualkeys
+  ;; Grave Lowercase
+  grave-a (unicode à)
+  grave-e (unicode è)
+  grave-i (unicode ì)
+  grave-n (unicode ǹ)
+  grave-o (unicode ò)
+  grave-u (unicode ù)
+  grave-w (unicode ẁ)
+  grave-y (unicode ỳ)
+
+  ;; Grave Uppercase
+  grave-S-a (unicode À)
+  grave-S-e (unicode È)
+  grave-S-i (unicode Ì)
+  grave-S-n (unicode Ǹ)
+  grave-S-o (unicode Ò)
+  grave-S-u (unicode Ù)
+  grave-S-w (unicode Ẁ)
+  grave-S-y (unicode Ỳ)
+)
+
+(defseq
+  ;; Tilde Lowercase
+  tilde-a (nop2 nop1 a)
+  tilde-e (nop2 nop1 e)
+  tilde-i (nop2 nop1 i)
+  tilde-n (nop2 nop1 n)
+  tilde-o (nop2 nop1 o)
+  tilde-u (nop2 nop1 u)
+  tilde-v (nop2 nop1 v)
+  tilde-y (nop2 nop1 y)
+
+  ;; Tilde Uppercase
+  tilde-S-a (nop2 nop1 S-a)
+  tilde-S-e (nop2 nop1 S-e)
+  tilde-S-i (nop2 nop1 S-i)
+  tilde-S-n (nop2 nop1 S-n)
+  tilde-S-o (nop2 nop1 S-o)
+  tilde-S-u (nop2 nop1 S-u)
+  tilde-S-v (nop2 nop1 S-v)
+  tilde-S-y (nop2 nop1 S-y)
+)
+
+(defvirtualkeys
+  ;; Tilde Lowercase
+  tilde-a (unicode ã)
+  tilde-e (unicode ẽ)
+  tilde-i (unicode ĩ)
+  tilde-n (unicode ñ)
+  tilde-o (unicode õ)
+  tilde-u (unicode ũ)
+  tilde-v (unicode ṽ)
+  tilde-y (unicode ỹ)
+
+  ;; Tilde Uppercase
+  tilde-S-a (unicode Ã)
+  tilde-S-e (unicode Ẽ)
+  tilde-S-i (unicode Ĩ)
+  tilde-S-n (unicode Ñ)
+  tilde-S-o (unicode Õ)
+  tilde-S-u (unicode Ũ)
+  tilde-S-v (unicode Ṽ)
+  tilde-S-y (unicode Ỹ)
+)
+
+(defseq
+  ;; Circumflex Lowercase
+  circ-a (nop2 nop2 a)
+  circ-c (nop2 nop2 c)
+  circ-e (nop2 nop2 e)
+  circ-g (nop2 nop2 g)
+  circ-h (nop2 nop2 h)
+  circ-i (nop2 nop2 i)
+  circ-j (nop2 nop2 j)
+  circ-o (nop2 nop2 o)
+  circ-s (nop2 nop2 s)
+  circ-u (nop2 nop2 u)
+  circ-w (nop2 nop2 w)
+  circ-y (nop2 nop2 y)
+  circ-z (nop2 nop2 z)
+
+  ;; Circumflex Uppercase
+  circ-S-a (nop2 nop2 S-a)
+  circ-S-c (nop2 nop2 S-c)
+  circ-S-e (nop2 nop2 S-e)
+  circ-S-g (nop2 nop2 S-g)
+  circ-S-h (nop2 nop2 S-h)
+  circ-S-i (nop2 nop2 S-i)
+  circ-S-j (nop2 nop2 S-j)
+  circ-S-o (nop2 nop2 S-o)
+  circ-S-s (nop2 nop2 S-s)
+  circ-S-u (nop2 nop2 S-u)
+  circ-S-w (nop2 nop2 S-w)
+  circ-S-y (nop2 nop2 S-y)
+  circ-S-z (nop2 nop2 S-z)
+)
+
+(defvirtualkeys
+  ;; Circumflex Lowercase
+  circ-a (unicode â)
+  circ-c (unicode ĉ)
+  circ-e (unicode ê)
+  circ-g (unicode ĝ)
+  circ-h (unicode ĥ)
+  circ-i (unicode î)
+  circ-j (unicode ĵ)
+  circ-o (unicode ô)
+  circ-s (unicode ŝ)
+  circ-u (unicode û)
+  circ-w (unicode ŵ)
+  circ-y (unicode ŷ)
+  circ-z (unicode ẑ)
+
+  ;; Circumflex Uppercase
+  circ-S-a (unicode Â)
+  circ-S-c (unicode Ĉ)
+  circ-S-e (unicode Ê)
+  circ-S-g (unicode Ĝ)
+  circ-S-h (unicode Ĥ)
+  circ-S-i (unicode Î)
+  circ-S-j (unicode Ĵ)
+  circ-S-o (unicode Ô)
+  circ-S-s (unicode Ŝ)
+  circ-S-u (unicode Û)
+  circ-S-w (unicode Ŵ)
+  circ-S-y (unicode Ŷ)
+  circ-S-z (unicode Ẑ)
+)

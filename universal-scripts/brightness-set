@@ -7,6 +7,6 @@ if [[ "$brightness" == "low" ]]; then
 elif [[ "$brightness" == "normal" ]]; then
     brightness=2400
 fi
-    
+
 
 echo "$brightness" | sudo tee /sys/class/backlight/intel_backlight/brightness

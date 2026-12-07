@@ -1,0 +1,13 @@
+// Local XKB rules
+// Extend the system evdev rules with the custom layout.
+
+! include %S/evdev
+
+! model layout variant = symbols
+  *     cu     basic   = pc+cu(basic)
+
+! model layout = symbols
+  *     cu            = pc+cu
+
+! layout variant = compat
+  cu * = +cu(level5)

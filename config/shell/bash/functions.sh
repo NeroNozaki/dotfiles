@@ -1,15 +1,1 @@
-# quick bandit level connector
-bandit() {
-	local level=${1:-0}
-	ssh -p 2220 "bandit$level@bandit.labs.overthewire.org"
-}
-
-# change directory and list
-cdl() {
-     cd "$1"
-     ls -laF
-}
-
-youtube-download() {
-     yt-dlp -f "bestvideo[height<=720][ext=mp4]+(bestaudio[ext=m4a]/bestaudio)/best[height<=720][ext=mp4]/best" --merge-output-format mp4 $ "$1" --sponsorblock-remove sponsor --paths "/mnt/HD/videos/youtube"
-}
+/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/shell/bash/functions.sh

@@ -1,0 +1,7 @@
+default partial xkb_compatibility "level5" {
+    virtual_modifiers LevelFive;
+
+    interpret F19 {
+        action = SetMods(modifiers=LevelFive);
+    };
+};

@@ -1,12 +1,1 @@
-# set PATH so it includes user's private bin if it exists
-if test -d "$HOME/bin"
-    fish_add_path "$HOME/bin"
-end
-
-# set PATH so it includes user's private bin if it exists
-if test -d "$HOME/.local/bin"
-    fish_add_path "$HOME/.local/bin"
-end
-
-# opencode
-fish_add_path "/home/pretzels/.opencode/bin"
+/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/shell/fish/conf.d/env.fish
