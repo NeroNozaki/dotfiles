@@ -1,0 +1,230 @@
+#!/usr/bin/env bash
+#
+# dotfiles - run git add / commit / push across this repo and its submodules.
+#
+# Usage:
+#   dotfiles add    [git-add arguments...]
+#   dotfiles commit [git-commit arguments...]
+#   dotfiles push   [git-push arguments...]
+#
+# Order:
+#   add    : every submodule, then the parent
+#   commit : every submodule, then the parent
+#   push   : every submodule, then record the new pointers, then the parent
+#
+# Behavior:
+#   * Arguments are forwarded to the matching git command.
+#   * "dotfiles add" with no arguments stages everything (-A).
+#   * "dotfiles commit" skips submodules that have nothing to commit.
+#   * "dotfiles push" forwards option flags to every submodule, but only the
+#     parent receives the repository and refspec arguments, since each
+#     submodule has its own remote.
+#   * Pathspecs are passed to every repository as-is, so prefer "." or
+#     repo-relative paths.
+
+set -euo pipefail
+
+self="$(readlink -f "${BASH_SOURCE[0]}")"
+candidate="$(dirname "$(dirname "$self")")"
+
+if [ -n "${DOTFILES:-}" ]; then
+    repo="$DOTFILES"
+elif [ -d "$candidate/.git" ]; then
+    repo="$candidate"
+else
+    repo="$HOME/.dotfiles"
+fi
+
+cd "$repo"
+
+mapfile -t subs < <(
+    git config --file .gitmodules --get-regexp '^submodule\..*\.path$' 2>/dev/null \
+        | sed 's/^[^ ]* //' || true
+)
+
+initialized() { [ -e "$1/.git" ]; }
+
+usage() {
+    cat >&2 <<'EOF'
+usage: dotfiles <command> [git arguments...]
+
+commands:
+  add      stage in every submodule, then in the parent
+  commit   commit every submodule, then the parent
+  push     push every submodule, record pointers, then push the parent
+
+examples:
+  dotfiles add
+  dotfiles add -A
+  dotfiles commit -m "message"
+  dotfiles commit -am "message"
+  dotfiles push
+  dotfiles push origin main
+EOF
+}
+
+# Run "git add" in one repo. A pathspec that does not exist in that repo is
+# ignored, so a parent-only path does not abort the submodule loop.
+add_in_repo() {
+    local repo_dir="$1"
+    shift
+    local err
+
+    if ! err=$(LC_ALL=C git -C "$repo_dir" add "$@" 2>&1 >/dev/null); then
+        case "$err" in
+            *"did not match any files"*) return 0 ;;
+            *)
+                printf '%s\n' "$err" >&2
+                return 1
+                ;;
+        esac
+    fi
+}
+
+cmd_add() {
+    local args=("$@")
+
+    if [ "${#args[@]}" -eq 0 ]; then
+        echo "dotfiles add: no arguments given, staging everything (-A)" >&2
+        args=(-A)
+    fi
+
+    for sm in "${subs[@]}"; do
+        initialized "$sm" || continue
+        add_in_repo "$sm" "${args[@]}"
+    done
+
+    git add "${args[@]}"
+}
+
+# True when a repo has staged changes, or (with -a/--all) unstaged tracked
+# changes as well.
+has_changes() {
+    local repo_dir="$1"
+    local stage_all="$2"
+
+    if ! git -C "$repo_dir" diff --cached --quiet; then
+        return 0
+    fi
+
+    if [ "$stage_all" -eq 1 ] && ! git -C "$repo_dir" diff --quiet; then
+        return 0
+    fi
+
+    return 1
+}
+
+cmd_commit() {
+    local stage_all=0
+    local arg
+
+    for arg in "$@"; do
+        case "$arg" in
+            -a|--all)
+                stage_all=1
+                ;;
+            --*)
+                ;;
+            -*)
+                [[ "$arg" == *a* ]] && stage_all=1
+                ;;
+        esac
+    done
+
+    for sm in "${subs[@]}"; do
+        initialized "$sm" || continue
+        has_changes "$sm" "$stage_all" || continue
+        git -C "$sm" commit "$@"
+    done
+
+    # The submodule commits above moved their HEADs; record those new commits
+    # in the parent before committing it.
+    if [ "${#subs[@]}" -gt 0 ]; then
+        git add -- "${subs[@]}"
+    fi
+
+    git commit "$@"
+}
+
+cmd_push() {
+    local dry_run=0
+    local opts=()
+    local i=1
+    local arg
+
+    # Collect the flags that should be sent to the submodules. Repository and
+    # refspec arguments are parent-only. Options that take a separate value
+    # are also parent-only, so their value is not mistaken for a repo name.
+    while [ "$i" -le "$#" ]; do
+        arg="${!i}"
+        case "$arg" in
+            -n|--dry-run)
+                opts+=("$arg")
+                dry_run=1
+                ;;
+            --repo|--receive-pack|--exec|--push-option|-o)
+                i=$((i + 1))
+                ;;
+            --*)
+                opts+=("$arg")
+                ;;
+            -*)
+                opts+=("$arg")
+                ;;
+            *)
+                # repository or refspec: parent only
+                ;;
+        esac
+        i=$((i + 1))
+    done
+
+    for sm in "${subs[@]}"; do
+        initialized "$sm" || continue
+
+        if ! git -C "$sm" symbolic-ref -q HEAD >/dev/null; then
+            echo "dotfiles push: $sm is in detached HEAD; check out a branch first" >&2
+            return 1
+        fi
+
+        if git -C "$sm" rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+            git -C "$sm" push "${opts[@]}"
+        else
+            git -C "$sm" push "${opts[@]}" -u origin HEAD
+        fi
+    done
+
+    # Record any submodule commits in the parent before pushing it.
+    if [ "$dry_run" -eq 0 ] && [ "${#subs[@]}" -gt 0 ]; then
+        git add -- "${subs[@]}"
+        if ! git diff --cached --quiet; then
+            git commit -m "sync submodule pointers"
+        fi
+    fi
+
+    git push "$@"
+}
+
+command="${1:-}"
+
+case "$command" in
+    add)
+        shift
+        cmd_add "$@"
+        ;;
+    commit)
+        shift
+        cmd_commit "$@"
+        ;;
+    push)
+        shift
+        cmd_push "$@"
+        ;;
+    -h|--help|help|"")
+        usage
+        exit 0
+        ;;
+    *)
+        usage
+        exit 2
+        ;;
+esac
