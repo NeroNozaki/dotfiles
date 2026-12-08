@@ -3,3 +3,6 @@
 /config/awesome
 /config/nvim
 /config/emacs
+/nixos
+/config/tuios/*.backup
+/config/tuios/scripts/*.backup

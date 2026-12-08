@@ -1,1 +1,1 @@
-/nix/store/dsmfmx02lhbqfzyxaw6rck8x3kma2vf7-home-manager-files/.config/tuios/scripts/tuios-arduino.sh
+/nix/store/qll8l3w672hp74ny1x0xlqhykbxcibrz-home-manager-files/.config/tuios/scripts/tuios-arduino.sh

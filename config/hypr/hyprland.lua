@@ -59,7 +59,7 @@ local browser     = "librewolf"
 hl.on("hyprland.start", function()
     hl.exec_cmd(terminal)
     -- hl.exec_cmd("hyprsunset -t 3500")
-    hl.exec_cmd("dunst")
+    -- hl.exec_cmd("dunst")
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("~/.dotfiles/scripts/hypr-touchpad-watcher.sh")
