@@ -12,4 +12,4 @@ if [ -d "$HOME/.local/bin" ] ; then
 fi
 
 # opencode
-export PATH=/home/pretzels/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"

@@ -9,4 +9,4 @@ if test -d "$HOME/.local/bin"
 end
 
 # opencode
-fish_add_path "/home/pretzels/.opencode/bin"
+fish_add_path "$HOME/.opencode/bin"

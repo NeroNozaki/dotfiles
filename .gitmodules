@@ -3,4 +3,4 @@
 	url = git@github.com:NeroNozaki/nvim-config.git
 [submodule "nixos"]
 	path = nixos
-	url = https://github.com/NeroNozaki/nixos-config.git
+	url = git@github.com:NeroNozaki/nixos-config.git

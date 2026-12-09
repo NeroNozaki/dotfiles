@@ -33,7 +33,7 @@ record.pause_unpause_recording_hotkey 65479 4
 record.save_directory /mnt/HD/gpurecorder
 record.start_stop_recording_hotkey 65479 0
 replay.container mp4
-replay.save_directory /home/pretzels/Videos
+replay.save_directory /home/nero/Videos
 replay.save_recording_hotkey 0 0
 replay.start_stop_recording_hotkey 0 0
 replay.time 30
