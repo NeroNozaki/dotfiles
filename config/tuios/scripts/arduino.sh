@@ -1,1 +1,12 @@
-/nix/store/qll8l3w672hp74ny1x0xlqhykbxcibrz-home-manager-files/.config/tuios/scripts/arduino.sh
+compile() {
+    arduino-cli compile
+}
+
+upload() {
+    tuios send-keys -s arduino-cli -w monitor ctrl+c
+
+    arduino-cli upload
+
+    tuios send-text -s arduino-cli -w monitor \
+        $'clear\narduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200\n'
+}

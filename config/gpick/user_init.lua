@@ -1,1 +1,0 @@
-/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/gpick/user_init.lua

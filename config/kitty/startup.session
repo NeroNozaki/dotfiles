@@ -1,1 +1,10 @@
-/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/kitty/startup.session
+# Tab 1: starts with 2 windows
+os_window_state maximized
+layout grid
+launch
+launch --location=vsplit
+
+# Tab 2: starts another tab
+new_tab
+launch sh -c "fastfetch && exec \$SHELL"
+focus

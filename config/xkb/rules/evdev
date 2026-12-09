@@ -1,1 +1,13 @@
-/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/xkb/rules/evdev
+// Local XKB rules
+// Extend the system evdev rules with the custom layout.
+
+! include %S/evdev
+
+! model layout variant = symbols
+  *     cu     basic   = pc+cu(basic)
+
+! model layout = symbols
+  *     cu            = pc+cu
+
+! layout variant = compat
+  cu * = +cu(level5)

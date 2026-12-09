@@ -1,1 +1,25 @@
-/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/dunst/dunst.tera
+---
+whiskers:
+  version: 2.0.0
+  matrix:
+    - flavor
+  filename: "themes/{{ flavor.identifier }}.conf"
+---
+{%- set palette = flavor.colors -%}
+[global]
+frame_color = "#{{ palette.blue.hex }}"
+separator_color= frame
+highlight = "#{{ palette.blue.hex }}"
+
+[urgency_low]
+background = "#{{ palette.base.hex }}"
+foreground = "#{{ palette.text.hex }}"
+
+[urgency_normal]
+background = "#{{ palette.base.hex }}"
+foreground = "#{{ palette.text.hex }}"
+
+[urgency_critical]
+background = "#{{ palette.base.hex }}"
+foreground = "#{{ palette.text.hex }}"
+frame_color = "#{{ palette.peach.hex }}"

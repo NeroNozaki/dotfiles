@@ -1,1 +1,4 @@
-/nix/store/6f16j0gkvfy27mj7lzk14ipm7a4a02ba-home-manager-files/.config/fish/fish_variables
+# This file contains fish universal variable definitions.
+# VERSION: 3.0
+SETUVAR __fish_initialized:4300
+SETUVAR fish_user_paths:/home/nero/\x2elocal/bin\x1e/home/pretzels/\x2eopencode/bin\x1e/home/pretzels/\x2elocal/bin
