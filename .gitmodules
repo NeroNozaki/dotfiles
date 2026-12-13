@@ -4,3 +4,6 @@
 [submodule "nixos"]
 	path = nixos
 	url = git@github.com:NeroNozaki/nixos-config.git
+[submodule "config/doom"]
+	path = config/doom
+	url = git@github.com:NeroNozaki/doom-config.git
