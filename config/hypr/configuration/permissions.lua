@@ -12,10 +12,26 @@ hl.config({
   },
 })
 
-hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
-hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
--- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
+-- NixOS has no static binary paths, so match the /nix/store paths with regex.
+-- These are matched with RE2::FullMatch against the canonical /proc/<pid>/exe.
+hl.permission({
+  binary = [[/nix/store/[a-z0-9]{32}-grim-[0-9.]*/bin/grim]],
+  type = "screencopy",
+  mode = "allow",
+})
 
-hl.permission('.noctalia-wrapped', "screencopy", "allow")
-hl.permission('/nix/store/4mp14nqqvyqpw2zvh91lhlvrh55jfibk-noctalia-5.6.0/bin/noctalia', "screencopy", "allow")
+hl.permission({
+  binary = [[/nix/store/[a-z0-9]{32}-xdg-desktop-portal-hyprland-[0-9.]*/libexec/\.xdg-desktop-portal-hyprland-wrapped]],
+  type = "screencopy",
+  mode = "allow",
+})
+
+hl.permission({
+  binary = [[/nix/store/[a-z0-9]{32}-noctalia-[0-9.]*/bin/\.noctalia-wrapped]],
+  type = "screencopy",
+  mode = "allow",
+})
+
+-- hl.permission({ binary = [[/nix/store/[a-z0-9]{32}-hyprpm-[0-9.]*/bin/hyprpm]], type = "plugin", mode = "allow" })
+
 hl.permission("^hl-virtual-keyboard-noctalia$", "keyboard", "allow")

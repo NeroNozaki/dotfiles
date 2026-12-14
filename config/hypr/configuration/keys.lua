@@ -95,6 +95,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 hl.bind(mod .. "Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind(mod .. "I", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind(mod .. "comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+hl.bind(mod .. "period", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 hl.bind(alt .. "Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
 hl.bind(alt .. shift .. "Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
 

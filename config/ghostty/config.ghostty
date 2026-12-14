@@ -48,9 +48,9 @@ keybind = alt+digit_6=unbind
 keybind = alt+digit_7=unbind
 keybind = alt+digit_8=unbind
 keybind = alt+digit_9=unbind
+keybind = shift+insert=paste_from_clipboard
 
 # THEME
-theme = Red Ash
 # theme = TokyoNight Moon
 
 # FONT
