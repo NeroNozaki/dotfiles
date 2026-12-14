@@ -1,6 +1,0 @@
-require(... .. ".keys")
-require(... .. ".apps")
-require(... .. ".autostart")
-require(... .. ".layouts")
-require(... .. ".env")
-require(... .. ".monitors")

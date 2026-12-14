@@ -9,6 +9,13 @@ local ctrl = "CONTROL + "
 local shift = "SHIFT + "
 local ipc = "noctalia msg "
 
+
+-- My Keybinds
+hl.bind("F10" , hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-touchpad-toggle.sh"))
+hl.bind(shift .. "F10", hl.dsp.exec_cmd(ipc .. "nightlight-force-toggle"))
+hl.bind(mod .. ctrl .. "R", hl.dsp.exec_cmd("hyprctl reload"))
+hl.bind(mod .. "ESCAPE", hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-homerowmods-toggle.sh"))
+
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mod .. "Return", hl.dsp.exec_cmd(apps.terminal))
 hl.bind(mod .. "BackSpace", hl.dsp.window.close())
@@ -97,12 +104,6 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"))
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
 -- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up"))
 -- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"))
-
--- My Keybinds
-hl.bind("F10" , hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-touchpad-toggle.sh"))
-hl.bind(shift .. "F10", hl.dsp.exec_cmd(ipc .. "nightlight-force-toggle"))
-hl.bind(mod .. ctrl .. "R", hl.dsp.exec_cmd("hyprctl reload"))
-hl.bind(mod .. "ESCAPE", hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-homerowmods-toggle.sh"))
 
 -- Translated from AwesomeWM (configuration/keys.lua)
 -- Move focused window by direction (swaps with the neighbour in tiling layouts)

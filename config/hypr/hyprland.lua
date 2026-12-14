@@ -19,3 +19,6 @@
 
 require("configuration")
 require("looks")
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

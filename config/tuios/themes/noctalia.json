@@ -1,0 +1,32 @@
+{
+  "id": "noctalia",
+  "display_name": "Noctalia",
+  "fg": "#f3f2f2",
+  "bg": "#291417",
+  "cursor": "#f3f2f2",
+  "black": "#716264",
+  "red": "#f63246",
+  "green": "#ed5e73",
+  "yellow": "#eb8147",
+  "blue": "#4fd9fd",
+  "purple": "#f28c9b",
+  "cyan": "#f2b08c",
+  "white": "#b6afb0",
+  "bright_black": "#716264",
+  "bright_red": "#ff555d",
+  "bright_green": "#fe7546",
+  "bright_yellow": "#ff9054",
+  "bright_blue": "#95e6ff",
+  "bright_purple": "#ff9fac",
+  "bright_cyan": "#ffc2a2",
+  "bright_white": "#f3f2f2",
+  "chrome": {
+    "accent": "#ed5e73",
+    "accent_bright": "#eb8147",
+    "success": "#ed5e73",
+    "warning": "#eb8147",
+    "error": "#e61b39",
+    "info": "#4fd9fd",
+    "surface": "#371b1f"
+  }
+}

@@ -12,7 +12,115 @@
   "local_files_folder": null,
   "theme": "system",
   "language": "system",
-  "custom_theme": null,
+  "custom_theme": "noctalia.json",
+  "custom_theme_cache": {
+    "filename": "noctalia.json",
+    "palette": {
+      "dark": true,
+      "window": [
+        41,
+        20,
+        23,
+        255
+      ],
+      "panel": [
+        48,
+        23,
+        27,
+        255
+      ],
+      "surface": [
+        55,
+        27,
+        31,
+        255
+      ],
+      "surface_hover": [
+        69,
+        33,
+        38,
+        255
+      ],
+      "surface_active": [
+        83,
+        40,
+        46,
+        255
+      ],
+      "outline": [
+        117,
+        97,
+        100,
+        255
+      ],
+      "text": [
+        243,
+        242,
+        242,
+        255
+      ],
+      "secondary": [
+        182,
+        175,
+        176,
+        255
+      ],
+      "dim": [
+        113,
+        98,
+        100,
+        255
+      ],
+      "accent": [
+        237,
+        94,
+        115,
+        255
+      ],
+      "accent_hover": [
+        238,
+        99,
+        119,
+        255
+      ],
+      "on_accent": [
+        37,
+        24,
+        26,
+        255
+      ],
+      "danger": [
+        230,
+        27,
+        57,
+        255
+      ],
+      "warning": [
+        235,
+        129,
+        71,
+        255
+      ],
+      "overlay": [
+        83,
+        40,
+        46,
+        255
+      ],
+      "shadow": [
+        21,
+        10,
+        12,
+        128
+      ],
+      "tint": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
   "home": {
     "made_for_you": {
       "visible": true
@@ -21,7 +129,7 @@
       "visible": true
     }
   },
-  "accent_from_art": true,
+  "accent_from_art": false,
   "player_bar_vis": "spectrum",
   "player_bar_vis_click": true,
   "visualizer_fps": 60,
@@ -69,9 +177,9 @@
   "winamp_window": false,
   "winamp_show_taskbar": true,
   "custom_titlebar": false,
-  "skin": null,
+  "skin": "Spotifast Tall",
   "random_skin": false,
-  "skin_scale": null,
+  "skin_scale": 1,
   "winamp_on_top": false,
   "vis": "bars",
   "playlist_open": true,

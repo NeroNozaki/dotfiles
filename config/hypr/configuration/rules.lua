@@ -31,14 +31,6 @@ hl.window_rule({
     no_focus = true,
 })
 
--- Noctalia Settings
-hl.window_rule({
-    match = { class = "dev.noctalia.Noctalia" },
-    float = true,
-    size = "monitor_w*0.5625 monitor_h*0.85",
-})
-
-
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
@@ -72,4 +64,29 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+})
+
+-- Floating windows
+hl.window_rule({
+    match = { class = "dev.noctalia.Noctalia" },
+    float = true,
+    size = "monitor_w*0.5625 monitor_h*0.85",
+})
+
+hl.window_rule({
+    name = "floating windows",
+    match = {
+      class = "dev.noctalia.luciole",
+    },
+    float = true,
+    size = "monitor_w*0.8 monitor_h*0.85",
+})
+
+hl.window_rule({
+    name = "floating windows",
+    match = {
+      class = "org.localsend.localsend_app",
+    },
+    float = true,
+    size = "monitor_w*0.3 monitor_h*0.75",
 })

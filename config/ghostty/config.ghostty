@@ -59,6 +59,7 @@ font-size = 11
 
 # TRANSPARENCY
 background-opacity = 0.8
+background-blur = true
 
 # SOUNDS / NOTIFICATIONS
 # desktop-notifications = false
