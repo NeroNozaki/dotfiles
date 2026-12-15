@@ -18,99 +18,99 @@
     "palette": {
       "dark": true,
       "window": [
-        41,
+        19,
         20,
-        23,
+        17,
         255
       ],
       "panel": [
-        48,
-        23,
         27,
+        28,
+        25,
         255
       ],
       "surface": [
-        55,
-        27,
-        31,
+        32,
+        32,
+        29,
         255
       ],
       "surface_hover": [
-        69,
-        33,
-        38,
+        42,
+        42,
+        40,
         255
       ],
       "surface_active": [
-        83,
-        40,
-        46,
+        53,
+        53,
+        50,
         255
       ],
       "outline": [
-        117,
-        97,
-        100,
+        69,
+        72,
+        63,
         255
       ],
       "text": [
-        243,
-        242,
-        242,
+        229,
+        226,
+        222,
         255
       ],
       "secondary": [
-        182,
-        175,
-        176,
+        198,
+        199,
+        188,
         255
       ],
       "dim": [
-        113,
-        98,
-        100,
+        144,
+        146,
+        136,
         255
       ],
       "accent": [
-        244,
-        88,
-        110,
+        192,
+        203,
+        170,
         255
       ],
       "accent_hover": [
-        244,
-        93,
-        114,
+        194,
+        205,
+        173,
         255
       ],
       "on_accent": [
-        37,
-        24,
-        26,
+        43,
+        51,
+        29,
         255
       ],
       "danger": [
-        240,
-        35,
-        64,
+        255,
+        180,
+        171,
         255
       ],
       "warning": [
-        242,
-        127,
-        64,
+        220,
+        222,
+        207,
         255
       ],
       "overlay": [
-        83,
-        40,
-        46,
+        53,
+        53,
+        50,
         255
       ],
       "shadow": [
-        21,
-        10,
-        12,
+        0,
+        0,
+        0,
         128
       ],
       "tint": [
@@ -165,7 +165,8 @@
   "mac_notch_widget": false,
   "mac_show_in_dock": true,
   "check_for_updates": true,
-  "download_updates_automatically": false,
+  "update_automatically": true,
+  "newest_run": "0.17.2",
   "pinned_contexts": [],
   "liked_songs_pinned": true,
   "sidebar_order": [],
