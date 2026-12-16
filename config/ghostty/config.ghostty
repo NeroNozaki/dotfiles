@@ -52,6 +52,7 @@ keybind = shift+insert=paste_from_clipboard
 
 # THEME
 # theme = TokyoNight Moon
+theme = Red Ash
 
 # FONT
 font-family = RecMonoCasual Nerd Font

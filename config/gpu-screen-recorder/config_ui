@@ -8,13 +8,13 @@
     "notification_speed": "normal",
     "rounded_corners": true,
     "show_hide_hotkey": {
-      "key": 26,
-      "modifiers": 16
+      "key": 7,
+      "modifiers": 64
     },
     "show_tray_icon": true,
     "software_encoding_warning_shown": false,
     "tint_color": "amd",
-    "wayland_warning_shown": false
+    "wayland_warning_shown": true
   },
   "record": {
     "container": "mp4",
@@ -26,7 +26,7 @@
       "modifiers": 16
     },
     "record_options": {
-      "advanced_view": true,
+      "advanced_view": false,
       "audio_codec": "opus",
       "audio_track_item": [
         {
@@ -155,7 +155,7 @@
       "key": 96,
       "modifiers": 16
     },
-    "save_directory": "\/home\/pretzels\/Videos",
+    "save_directory": "\/home\/nero\/Videos",
     "save_hotkey": {
       "key": 95,
       "modifiers": 16
@@ -180,7 +180,7 @@
     "organize_into_folders": "no",
     "record_area_option": "focused_monitor",
     "record_cursor": true,
-    "save_directory": "\/home\/pretzels\/Pictures",
+    "save_directory": "\/home\/nero\/Pictures",
     "save_screenshot_in_game_folder": false,
     "save_screenshot_to_clipboard": false,
     "save_screenshot_to_disk": true,

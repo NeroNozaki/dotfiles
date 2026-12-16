@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# Rebuild Doom's native-comp (.eln) cache for the current Emacs build, then
+# delete caches belonging to Emacs builds no longer in use.
+#
+# NixOS gives every Emacs rebuild a new store path, and Emacs keys its eln
+# cache to that build. Each rebuild therefore silently discards the ~350
+# precompiled files belonging to Doom's straight packages, and Emacs rebuilds
+# them lazily (i.e. at 400% CPU, mid-session). This rebuilds them up front at
+# idle priority, and prunes caches for builds that are gone.
+#
+# Environment:
+#   EMACS          emacs binary to use (default: `emacs` on PATH)
+#   EMACS_ELN_JOBS number of parallel compile jobs (default: 2)
+#   DOOM_LOCAL     Doom's local dir (default: ~/.config/emacs/.local)
+
+set -euo pipefail
+
+EMACS=${EMACS:-emacs}
+JOBS=${EMACS_ELN_JOBS:-2}
+DOOM_LOCAL=${DOOM_LOCAL:-$HOME/.config/emacs/.local}
+CACHE="$DOOM_LOCAL/cache/eln"
+LIST="$CACHE/.loadset"   # persisted package stems; survives pruning
+
+[ -x "$EMACS" ] || EMACS=$(command -v emacs) || {
+    echo "emacs-eln-warm: emacs not found" >&2
+    exit 1
+}
+
+vdir=$("$EMACS" -Q --batch --eval \
+    '(progn (require (quote comp)) (princ comp-native-version-dir))' 2>/dev/null) || true
+[ -n "${vdir:-}" ] || {
+    echo "emacs-eln-warm: cannot determine eln version dir" >&2
+    exit 1
+}
+
+mkdir -p "$CACHE"
+
+# Already warmed for this build? Nothing to do.
+[ -f "$CACHE/$vdir/.warmed" ] && exit 0
+
+# Trailing slash keeps this to directories (`build-31.1/`, not `build-31.1-cache.el`).
+build=$(ls -d "$DOOM_LOCAL"/straight/build-*/ 2>/dev/null | sort -V | tail -1) || true
+build=${build%/}
+[ -n "${build:-}" ] || exit 0
+
+stems=$(mktemp)
+index=$(mktemp)
+files=$(mktemp)
+trap 'rm -f "$stems" "$index" "$files"' EXIT
+
+# 1. Every package we have ever loaded = persisted list + names in older caches.
+[ -f "$LIST" ] && cat "$LIST" > "$stems"
+for d in "$CACHE"/[0-9]*; do
+    [ -d "$d" ] || continue
+    [ "${d##*/}" = "$vdir" ] && continue
+    find "$d" -maxdepth 1 -name '*.eln' -printf '%f\n' |
+        sed -E 's/-[0-9a-f]{8}-[0-9a-f]{8}\.eln$//' >> "$stems"
+done
+sort -u -o "$stems" "$stems"
+
+# 2. Index every loadable source file (only those with a .elc).
+while IFS= read -r -d '' f; do
+    [ -f "$f"c ] && printf '%s\t%s\n' "$(basename "$f")" "$f"
+done < <(find "$build" -name '*.el' -print0 2>/dev/null) > "$index"
+
+# 3. Map stems back onto real sources.
+awk -F'\t' '
+    NR == FNR { want[$0] = 1; next }
+    { fn = $1; sub(/\.el$/, "", fn); if (fn in want) print $2 }
+' "$stems" "$index" > "$files"
+
+[ -s "$files" ] || exit 0
+
+echo "emacs-eln-warm: warming cache $vdir ($(wc -l < "$files") files, $JOBS jobs)"
+
+# 4. Compile, gently.
+if ! "$EMACS" -Q --batch --eval "
+  (progn
+    (require 'comp)
+    (require 'comp-run)
+    (setq native-comp-eln-load-path (list \"$CACHE/\")
+          native-comp-async-jobs-number $JOBS)
+    (with-temp-buffer
+      (insert-file-contents \"$files\")
+      (dolist (f (split-string (buffer-string) \"\n\" t))
+        (when (file-exists-p f)
+          (condition-case err
+              (native-compile-async f)
+            (error (message \"skip %s: %s\" f err))))))
+    (while (> (comp--async-runnings) 0)
+      (sleep-for 0.2)))"; then
+    echo "emacs-eln-warm: compilation failed; will retry next login" >&2
+    exit 1
+fi
+
+# 5. Mark done, so later logins are a no-op. Not marked on failure, so it retries.
+cp "$stems" "$LIST"
+touch "$CACHE/$vdir/.warmed"
+
+# 6. Prune caches for Emacs builds that are gone.
+for d in "$CACHE"/[0-9]*; do
+    [ -d "$d" ] || continue
+    [ "${d##*/}" = "$vdir" ] || rm -rf "$d"
+done
+find "$CACHE" -name '*.eln.tmp' -delete
+
+echo "emacs-eln-warm: done"

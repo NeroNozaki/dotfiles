@@ -2,6 +2,7 @@
 ---- KEYBINDINGS ----
 ---------------------
 local apps = require("configuration.apps")
+local helper = require("helpers")
 
 local mod = "SUPER + " -- Sets "Windows" key as main modifier
 local alt = "ALT + "
@@ -9,32 +10,32 @@ local ctrl = "CONTROL + "
 local shift = "SHIFT + "
 local ipc = "noctalia msg "
 
-
 -- My Keybinds
-hl.bind("F10" , hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-touchpad-toggle.sh"))
-hl.bind(shift .. "F10", hl.dsp.exec_cmd(ipc .. "nightlight-force-toggle"))
-hl.bind(mod .. ctrl .. "R", hl.dsp.exec_cmd("hyprctl reload"))
-hl.bind(mod .. "ESCAPE", hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-homerowmods-toggle.sh"))
+hl.bind("F10" , hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-touchpad-toggle.sh"), { description = "toggle touchpad on/off" })
+hl.bind(shift .. "F10", hl.dsp.exec_cmd(ipc .. "nightlight-force-toggle"), { desc = "toggle night light/bluelight filter" })
+hl.bind(mod .. ctrl .. "R", hl.dsp.exec_cmd("hyprctl reload"), { desc = "reload hyrpland" })
+hl.bind(mod .. "ESCAPE", hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-homerowmods-toggle.sh"), {desc = "toggle home row mods on/off"})
+hl.bind(mod .. shift .. "W", hl.dsp.exec_cmd(ipc .. "panel-toggle ishan0121/wallpaper-deck:picker"))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(mod .. "Return", hl.dsp.exec_cmd(apps.terminal))
-hl.bind(mod .. "BackSpace", hl.dsp.window.close())
-hl.bind(mod .. "Q", hl.dsp.window.close())
-hl.bind(alt .. "F4", hl.dsp.window.close())
+hl.bind(mod .. "Return", hl.dsp.exec_cmd(apps.terminal), {desc = "open a terminal"})
+hl.bind(mod .. "BackSpace", hl.dsp.window.close(), {desc = "close focused window"})
+hl.bind(mod .. "Q", hl.dsp.window.close(), {desc = "close focused window"})
+hl.bind(alt .. "F4", hl.dsp.window.close(), {desc = "close focused window"})
 -- closeWindowBind:set_enabled(false)
 hl.bind(mod .. shift .. "Q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mod .. "E", hl.dsp.exec_cmd(apps.fileManager))
+hl.bind(mod .. "E", helper.toggle_app("dev.noctalia.luciole", apps.fileManager), {desc = "open file manager"})
 hl.bind(mod .. "T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. "d", hl.dsp.exec_cmd(apps.menu))
+hl.bind(mod .. "d", hl.dsp.exec_cmd(apps.menu), {desc = "open app launcher"})
 hl.bind(mod .. "P", hl.dsp.window.pseudo())
-hl.bind(mod .. "W", hl.dsp.exec_cmd(apps.browser))
+hl.bind(mod .. "W", hl.dsp.exec_cmd(apps.browser), {desc = "open web browser"})
 -- hl.bind(mod .. " + T", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- Move focus with mainMod + arrow keys
-hl.bind(mod .. "h",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mod .. "l", hl.dsp.focus({ direction = "right" }))
-hl.bind(mod .. "k",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mod .. "j",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mod .. "h",  hl.dsp.focus({ direction = "left" }), {desc = "move focus left"})
+hl.bind(mod .. "l", hl.dsp.focus({ direction = "right" }), {desc = "move focus right"})
+hl.bind(mod .. "k",    hl.dsp.focus({ direction = "up" }), {desc = "move focus up"})
+hl.bind(mod .. "j",  hl.dsp.focus({ direction = "down" }), {desc = "move focus down"})
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -94,10 +95,12 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Core binds
 hl.bind(mod .. "Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind(mod .. "I", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
-hl.bind(mod .. "comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+-- hl.bind(mod .. "comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+hl.bind(mod .. "comma", helper.toggle_app("dev.noctalia.Noctalia", ipc .. "settings-toggle"))
 hl.bind(mod .. "period", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 hl.bind(alt .. "Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
 hl.bind(alt .. shift .. "Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
+hl.bind(mod .. "F1", hl.dsp.exec_cmd(ipc .. "panel-toggle kenn/keybind-cheatsheet:cheatsheet"))
 
 -- Media keys
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"))

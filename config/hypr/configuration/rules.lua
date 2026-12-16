@@ -69,22 +69,23 @@ hl.window_rule({
 
 -- Floating windows
 hl.window_rule({
+    name = "luciole-float",
+    match = {
+        class = "^dev\\.noctalia\\.luciole$",
+    },
+    float = true,
+    center = true,
+    size = "monitor_w*0.8 monitor_h*0.85",
+})
+
+hl.window_rule({
     match = { class = "dev.noctalia.Noctalia" },
     float = true,
     size = "monitor_w*0.5625 monitor_h*0.85",
 })
 
 hl.window_rule({
-    name = "floating windows",
-    match = {
-      class = "dev.noctalia.luciole",
-    },
-    float = true,
-    size = "monitor_w*0.8 monitor_h*0.85",
-})
-
-hl.window_rule({
-    name = "floating windows",
+    name = "localsend-float",
     match = {
       class = "org.localsend.localsend_app",
     },

@@ -162,7 +162,7 @@ terminal_focus_left = []
 terminal_focus_right = []
 
 [appearance]
-theme = "noctalia"
+theme = ""
 glyphs = "default"
 border_style = "rounded"
 dockbar_position = "bottom"
