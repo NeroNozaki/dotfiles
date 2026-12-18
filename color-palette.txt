@@ -1,7 +1,7 @@
 Background = "#1C1C1C"
 Black = "#262626"
 Surface = "#333333"
-Border = "#484848"
+border = "#484848"
 Muted = "#929292"
 Foreground = "#D4D4D4"
 Crimson = "#df5b61"
@@ -13,6 +13,59 @@ Turquoise = "#65BDB5"
 Blue = "#78A8D8"
 Purple = "#B18ADB"
 Pink = "#D98BC8"
+
+(black             "#000000")
+(black-alt         "#0A0A0A")
+(white             "#D0D0D0")
+(white-bright      "#E8E8E8")
+(white-dim         "#C0C0C0")
+(red               "#D32F2F")
+(red-dim           "#B71C1C")
+(orange            "#e84302")
+(purple            "#883cf2")
+(pink              "#f973f0")
+(gold              "#E6B800")
+(yellow            "#ffd700")
+(green             "#16d102")
+(light-green       "#59fc1e")
+(lime              "#7efc2f")
+(turquoise         "#4fd6be")
+(blue              "#128aed")
+(baby-blue         "#82aaff")
+(blue-gem          "#00E5FF")
+(bright-blue       "#6cfcfc")
+(dark-gray         "#424242")
+(bright-gray       "#757575")
+(gray              "#757575")
+(highlight         "#2A2A2A")
+
+bg = "#1c1c1c",
+surface = "#262626",
+highlight = "#2A2A2A",
+selection = "#484848",
+border = "#484848",
+muted = "#545454",
+fg = "#D4D4D4",
+white = "#e4e6e7",
+white_bright = "#F0F0F0",
+red = "#df5b61",
+red_dark = "#B83A48",
+red_bright = "#B85C68",
+green = "#55C878",
+green_bright = "#7BE495",
+yellow = "#E6B800",
+yellow_bright = "#ffd700",
+yellow_faint = "#e0d8ba",
+blue = "#82aaff",
+blue_bright = "#128aed",
+purple = "#B18ADB",
+purple_bright = "#C9A8EB",
+cyan = "#36C9B0",
+cyan_bright = "#4DD9E8",
+orange = "#E87545",
+pink = "#f973f0",
+}
+
 
 --- Black
 theme.color0 = "#232526"
@@ -44,5 +97,4 @@ theme.color14 = "#70b8ca"
 
 --- White
 theme.color7 = "#e4e6e7"
-t
 theme.color15 = "#f2f4f5"

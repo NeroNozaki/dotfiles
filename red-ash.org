@@ -1,0 +1,119 @@
+#+title: Red Ash
+
+* Colors
+** Black and grey family
+- black                    = #080808
+- dark                     = #151515
+- charcoal                 = #222222
+- surface                  = #303030
+- grey                     = #484848
+- mid-grey                 = #707070
+- light-grey               = #A0A0A0
+- off-white                = #D4D4D4
+- regular                  = #f2f4f5
+** Reds
+- deep-red                 = #450A10
+- dark-red                 = #76101C
+- crimson                  = #A71929
+- scarlet                  = #D32238
+- primary-red              = #EF263F
+- bright-red               = #FF4055
+- light-red                = #FF6677
+- pale-red                 = #FFADB5
+** Blue
+- baby-blue                = #82aaff
+- aquamarine               = #00E5FF
+** Green
+- green                    = #55C878
+- lime                     = #7BE495
+** Yellow(gold)
+- muted                    = #DDBB55
+- gold                     = #E6B800
+- bright                   = #ffd700
+** Orange
+- muted                    = #E87545
+- strong                   = #e84302
+** Purple
+- dark                     = #B18ADB
+- bright                   = #C9A8EB
+** Pink
+- dark                     = <nothing>
+- bright                   = #f973f0
+
+* Syntax
+- regular text             = #f2f4f5
+- keywords                 = #EF263F
+- comments                 = #DDBB55
+- variables                = #82aaff
+- numbers                  = #f973f0
+- classes/types            = #E87545
+- strings                  = #16d102
+- chars                    = #59fc1e
+  - if there's a difference
+- functions/methods        = #B18ADB
+  - functions could have the same color as variables
+- constants                = #C9A8EB
+  - potentially the same as variables but all caps
+- builtins                 = #A71929
+- attributes/fields        = #82aaff
+
+* Editor
+- cursor-color             = #E6B800
+- text-under-cursor        = #1c1c1c
+- selection-background     = #2A2A2A
+- selection-foreground     = #D4D4D4
+- highlight-background     = #484848
+- copying/deleteing        = #E6B800
+- search
+  - selected               = #00E5FF
+  - not-selected           = #D32238
+- error                    = #D32238
+- line-number              = #A0A0A0
+- line-number-current-line = #ffd700
+
+** Evil/Nvim Modeline
+- normal-mode              = #D32238
+- insert-mode              = #55C878
+- command-mode             = #82aaff
+- visual-mode              = #B18ADB
+- replace-mode             = #E87545
+- info/text                = #f2f4f5
+- inactive
+  - foreground             = #A0A0A0
+  - background             = #151515
+
+* LSP
+- colors.error             = #D32238
+- colors.warning           = #E6B800
+- colors.info              = #82aaff
+- colors.hint              = #00E5FF
+- colors.todo              = #FF4055
+
+* Rules
+** Primary colors
+- The primary colors of this theme, and what it should be organized around are various shades of grey/white/black and various shades of red.
+- Various shades of gold, orange, and blue can act as supporting colors.
+- Supporting colors should never be the dominating color in any context. They should always be highlights or accents.
+** Backgrounds and borders
+- Backgrounds should be dark colors.
+  - Blacks, dark greys, or dark red.
+- Generally inactive things should be grey or orange while active things should be red or gold.
+- Active borders red, inactive borders grey.
+** Buttons
+- Buttons should be a strong red whenever they can be activate and grey whenever they cannot.
+- Bright/pale red should be used for hovers and highlights.
+** Text
+- Text shall be mostly white in dark backgrounds unless something needs to be communicated by its color. Like a warning,
+  inactivity, contrast and etc.
+- Foreground and background colors must maintain sufficient contrast, regardless of their semantic relationship.
+** Syntax highlighting
+- Colors that are used for syntax highlighting should not necessarily be used outside of that context.
+** Additional rules
+*** Colors should communicate meaning consistently
+- If red means active in one part of an application, it shouldn't mean inactive somewhere else without a good reason.
+*** Brightness should establish a hierarchy
+- Bright colors should attract attention, muted colors should recede. Don't use the brightest shade of every color for ordinary interface elements.
+*** Inactive doesn't mean unreadable
+- Inactive elements should still maintain adequate contrast to be discernible.
+*** Supporting colors should support
+- Gold, orange and blue should communicate secondary information, not compete with red as the theme's primary identity.

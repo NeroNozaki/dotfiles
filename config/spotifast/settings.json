@@ -10,7 +10,7 @@
   "audio_cache": true,
   "audio_cache_mb": 1024,
   "local_files_folder": null,
-  "theme": "system",
+  "theme": "light",
   "language": "system",
   "custom_theme": "noctalia.json",
   "custom_theme_cache": {
@@ -18,99 +18,99 @@
     "palette": {
       "dark": true,
       "window": [
-        41,
-        20,
-        20,
+        8,
+        8,
+        8,
         255
       ],
       "panel": [
-        48,
-        23,
-        24,
+        14,
+        14,
+        14,
         255
       ],
       "surface": [
-        55,
-        27,
-        27,
+        21,
+        21,
+        21,
         255
       ],
       "surface_hover": [
-        69,
-        33,
-        34,
+        31,
+        31,
+        31,
         255
       ],
       "surface_active": [
-        83,
-        40,
-        40,
+        41,
+        41,
+        41,
         255
       ],
       "outline": [
-        117,
-        97,
-        96,
+        112,
+        112,
+        112,
         255
       ],
       "text": [
-        243,
         242,
-        242,
+        244,
+        245,
         255
       ],
       "secondary": [
-        182,
-        175,
-        175,
+        160,
+        160,
+        160,
         255
       ],
       "dim": [
-        113,
-        98,
-        97,
+        112,
+        112,
+        112,
         255
       ],
       "accent": [
-        235,
-        97,
-        98,
+        239,
+        38,
+        63,
         255
       ],
       "accent_hover": [
-        236,
-        102,
-        102,
+        239,
+        43,
+        67,
         255
       ],
       "on_accent": [
-        37,
-        24,
-        25,
+        8,
+        8,
+        8,
         255
       ],
       "danger": [
-        126,
-        61,
-        45,
+        211,
+        34,
+        56,
         255
       ],
       "warning": [
-        232,
-        150,
-        74,
+        221,
+        187,
+        85,
         255
       ],
       "overlay": [
-        83,
-        40,
-        40,
+        41,
+        41,
+        41,
         255
       ],
       "shadow": [
-        21,
-        10,
-        10,
+        4,
+        4,
+        4,
         128
       ],
       "tint": [
@@ -144,6 +144,7 @@
   "tracklist_compact": false,
   "middle_click_autoscroll": false,
   "search_history": [
+    "valak mountain",
     "bodybag",
     "peer",
     "e",
