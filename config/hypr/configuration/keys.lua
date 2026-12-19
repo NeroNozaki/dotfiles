@@ -3,6 +3,7 @@
 ---------------------
 local apps = require("configuration.apps")
 local helper = require("helpers")
+local layouts = require("configuration.layouts")
 
 local mod = "SUPER + " -- Sets "Windows" key as main modifier
 local alt = "ALT + "
@@ -16,6 +17,8 @@ hl.bind(shift .. "F10", hl.dsp.exec_cmd(ipc .. "nightlight-force-toggle"), { des
 hl.bind(mod .. ctrl .. "R", hl.dsp.exec_cmd("hyprctl reload"), { desc = "reload hyrpland" })
 hl.bind(mod .. "ESCAPE", hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-homerowmods-toggle.sh"), {desc = "toggle home row mods on/off"})
 hl.bind(mod .. shift .. "W", hl.dsp.exec_cmd(ipc .. "panel-toggle ishan0121/wallpaper-deck:picker"))
+-- hl.bind(mod .. "SPACE", helper.cycle_layout(layouts))
+hl.bind(mod .. "SPACE", hl.dsp.exec_cmd(ipc .. "plugin maddingo/hypr-layout-switcher:poller all cycle"))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mod .. "Return", hl.dsp.exec_cmd(apps.terminal), {desc = "open a terminal"})
@@ -93,7 +96,6 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 ---- NOCTALIA ----
 -- Core binds
-hl.bind(mod .. "Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind(mod .. "I", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 -- hl.bind(mod .. "comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
 hl.bind(mod .. "comma", helper.toggle_app("dev.noctalia.Noctalia", ipc .. "settings-toggle"))
@@ -137,4 +139,4 @@ hl.bind(mod .. "m", hl.dsp.window.fullscreen({ mode = "maximized" }), { descript
 hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"), { description = "launch flameshot" })
 
 -- Lock screen (Awesome used betterlockscreen, which is X11-only; hyprlock is the Wayland equivalent)
-hl.bind(mod .. alt .. "l", hl.dsp.exec_cmd("hyprlock"), { description = "lock screen" })
+hl.bind(mod .. alt .. "l", hl.dsp.exec_cmd(ipc .. "session lock"), { description = "lock screen" })

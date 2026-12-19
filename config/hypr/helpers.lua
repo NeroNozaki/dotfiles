@@ -1,5 +1,6 @@
 local helper = {}
 
+
 local function move_window(window, special_workspace)
   if window.workspace.name ~= hl.get_active_workspace().name then
     hl.dispatch(hl.dsp.window.move({
@@ -26,5 +27,28 @@ helper.toggle_app = function(class, command)
     end
   end
 end
+
+helper.cycle_layout = function(layouts)
+  return function()
+    local ws = hl.get_active_workspace()
+    if not ws then return end
+
+    local current = ws.tiled_layout
+    local index = 1
+
+    for i, layout in ipairs(layouts) do
+        if layout == current then
+            index = i % #layouts + 1
+            break
+        end
+    end
+
+    hl.workspace_rule({
+        workspace = tostring(ws.id),
+        layout = layouts[index],
+    })
+  end
+end
+
 
 return helper

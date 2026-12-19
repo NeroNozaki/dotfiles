@@ -18,3 +18,12 @@ hl.config({
         fullscreen_on_one_column = true,
     },
 })
+
+local layouts = {
+    "dwindle",
+    "master",
+    "scrolling",
+    "monocle",
+}
+
+return layouts

@@ -2,6 +2,8 @@ set -x fish_complete_path ~/.config/shell/fish/completions/
 set -x fish_function_path ~/.config/shell/fish/functions/
 
 set CONFIG_DIR (dirname (status filename))
+
+set fish_greeting
  
 if test -f "$CONFIG_DIR/conf.d/env.fish"
     source "$CONFIG_DIR/conf.d/env.fish"

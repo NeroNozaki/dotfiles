@@ -92,3 +92,13 @@ hl.window_rule({
     float = true,
     size = "monitor_w*0.3 monitor_h*0.75",
 })
+
+hl.window_rule({
+    match = { initial_title = "flameshot" },
+    no_anim = true,
+    pin = true,
+    float = true,
+    decorate = false,
+    no_blur = true,
+    no_shadow = true,
+})
