@@ -37,6 +37,6 @@ hl.device({
 })
 
 hl.device({
-    name = "DELL08CA:00 04F3:30C4 Touchpad",
-    sensitivity = 1,
+    name = "dell08ca:00-04f3:30c4-touchpad",
+    sensitivity = 0.25,
 })

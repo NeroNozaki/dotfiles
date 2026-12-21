@@ -18,7 +18,8 @@ hl.bind(mod .. ctrl .. "R", hl.dsp.exec_cmd("hyprctl reload"), { desc = "reload 
 hl.bind(mod .. "ESCAPE", hl.dsp.exec_cmd("~/.dotfiles/scripts/hypr-homerowmods-toggle.sh"), {desc = "toggle home row mods on/off"})
 hl.bind(mod .. shift .. "W", hl.dsp.exec_cmd(ipc .. "panel-toggle ishan0121/wallpaper-deck:picker"))
 -- hl.bind(mod .. "SPACE", helper.cycle_layout(layouts))
-hl.bind(mod .. "SPACE", hl.dsp.exec_cmd(ipc .. "plugin maddingo/hypr-layout-switcher:poller all cycle"))
+hl.bind(mod .. "c", hl.dsp.exec_cmd(ipc .. "plugin maddingo/hypr-layout-switcher:poller all cycle"), {desc = "cycle through hyprland layouts"})
+hl.bind(mod .. "SPACE", hl.dsp.exec_cmd("stochos"), {desc = "activate stochos (mouse control overlay)"})
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mod .. "Return", hl.dsp.exec_cmd(apps.terminal), {desc = "open a terminal"})

@@ -1,0 +1,38 @@
+[grid]
+hints = ["a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p"]
+sub_cols = 8
+sub_hints = ["q", "w", "e", "r", "u", "i", "o", "p", "a", "s", "d", "f", "j", "k", "l", ";"]
+
+[keys]
+normal = "n"
+bisect = "b"
+hint = "c"
+free_mode = "v"
+click = "("
+hover = "<"
+click_stay = "="
+right_click = ")"
+middle_click = ">"
+double_click = "J"
+triple_click = "K"
+close = "escape"
+undo = "backspace"
+scroll_up = "E"
+scroll_down = "D"
+scroll_left = "A"
+scroll_right = "F"
+macro_menu = "tab"
+macro_record = "`"
+
+[free]
+left = "4"
+down = "5"
+up = "8"
+right = "9"
+fast = "="
+slow = "-"
+base_speed = 25
+fast_multiplier = 3.0
+slow_multiplier = 3.0
+min_speed = 1
+max_speed = 500
