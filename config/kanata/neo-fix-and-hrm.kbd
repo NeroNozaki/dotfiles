@@ -4,6 +4,7 @@
 
 (defsrc
   caps a s d f j k l ; lsft rsft ralt bksl lsgt
+  q w e r t g z x c v b i o p
 )
 
 (defalias
@@ -20,8 +21,12 @@
   l_sft (multi lsft (layer-while-held shift))
   r_sft (multi rsft (layer-while-held shift))
 
-  mod5 (multi f19 (layer-while-held neo5))
-  mod5_6 (multi f19 (layer-while-held neo6))
+  ;; Right Alt is the navigation layer activator. It emits F19 only
+  ;; when combined with Mod3 (Caps or bksl) to reach XKB level 7.
+  navkey (layer-while-held nav)
+  mod3c7f (multi f19 caps (layer-while-held neo7))
+  mod3b7f (multi f19 bksl (layer-while-held neo7))
+
   mod5_7 (multi f19 (layer-while-held neo7))
   mod5_8 (multi f19 (layer-while-held neo8))
 
@@ -49,33 +54,48 @@
 )
 
 (deflayer base
-  @caps_esc @a_met @s_alt @d_ctl @f_sft @j_sft @k_ctl @l_alt @sc_met @l_sft @r_sft @mod5 @mod3b @mod5l
+  @caps_esc @a_met @s_alt @d_ctl @f_sft @j_sft @k_ctl @l_alt @sc_met @l_sft @r_sft @navkey @mod3b @mod5l
+  q w e r t g z x c v b i o p
 )
 
 (deflayer shift
-  @caps_esc4 @a_met @s_alt @d_ctl @f_sft @j_sft @k_ctl @l_alt @sc_met lsft rsft @mod5_6 @mod3b4 @mod5l6
+  @caps_esc4 @a_met @s_alt @d_ctl @f_sft @j_sft @k_ctl @l_alt @sc_met lsft rsft @navkey @mod3b4 @mod5l6
+  q w e r t g z x c v b i o p
+)
+
+;; Navigation layer on right Alt: direct navigation keycodes on the left hand,
+;; fixed modifiers on the right-hand home row.
+(deflayer nav
+  @mod3c7f home left down rght lsft rctl ralt rmet lsft rsft @navkey @mod3b7f @mod5l
+  pgup bspc up del pgdn end esc tab ins ret XX rctl ralt rmet
 )
 
 (deflayer neo3
   @mod3c a s d f j k l ; lsft rsft @mod5_7 @mod3b @mod5l7
+  q w e r t g z x c v b i o p
 )
 
 (deflayer neo4
   @mod3c4 a s d f j k l ; lsft rsft @mod5_8 @mod3b4 @mod5l8
+  q w e r t g z x c v b i o p
 )
 
 (deflayer neo5
-  @mod3c7 a s d f j k l ; lsft rsft @mod5 @mod3b7 @mod5l
+  @mod3c7 a s d f j k l ; lsft rsft @navkey @mod3b7 @mod5l
+  q w e r t g z x c v b i o p
 )
 
 (deflayer neo6
-  @mod3c8 a s d f j k l ; lsft rsft @mod5_6 @mod3b8 @mod5l6
+  @mod3c8 a s d f j k l ; lsft rsft @navkey @mod3b8 @mod5l6
+  q w e r t g z x c v b i o p
 )
 
 (deflayer neo7
-  @mod3c a s d f j k l ; lsft rsft @mod5 @mod3b @mod5l
+  @mod3c a s d f j k l ; lsft rsft @mod5_7 @mod3b @mod5l7
+  q w e r t g z x c v b i o p
 )
 
 (deflayer neo8
-  @mod3c4 a s d f j k l ; lsft rsft @mod5_6 @mod3b4 @mod5l6
+  @mod3c4 a s d f j k l ; lsft rsft @mod5_8 @mod3b4 @mod5l8
+  q w e r t g z x c v b i o p
 )
